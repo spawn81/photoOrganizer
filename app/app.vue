@@ -1,5 +1,5 @@
 <template>
-  <main class="bg-surface text-accent">
+  <main class="p-3 text-body">
     <p>Organizzatore Foto</p>
   </main>
 </template>

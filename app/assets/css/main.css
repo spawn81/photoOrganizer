@@ -1,8 +1,201 @@
 @import 'tailwindcss';
 
-/* Token di prova: i valori definitivi arrivano nel task 7.1. */
+/*
+ * Design system di Organizzatore Foto.
+ *
+ * Strumento da lavoro sobrio: neutri caldi, un solo accento (verde-acqua scuro) per
+ * l'azione primaria, il focus e lo stato attivo. I due temi sono progettati
+ * separatamente, non invertiti. I valori dei colori stanno nei blocchi
+ * `[data-theme]`; `scripts/check-contrast.mjs` ne verifica i contrasti (WCAG AA).
+ */
+
+/* ---------------------------------------------------------------- temi */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-2: #efede8;
+  --line: #e2dfd8;
+  --line-strong: #c9c5bb;
+  /* Bordo dei controlli (campi, pulsanti): almeno 3:1 (WCAG 1.4.11). */
+  --control: #8a867c;
+  --text: #1d1c1a;
+  --text-2: #5c5a55;
+  --accent: #0f6e6e;
+  --accent-hover: #0b5b5b;
+  --accent-text: #ffffff;
+  --accent-soft: #dcecec;
+  --focus: #0f6e6e;
+  --ok: #2d6a3e;
+  --warn: #8a5a00;
+  --err: #a42b2b;
+  --overlay: rgb(29 28 26 / 0.4);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1b1a18;
+  --surface: #232220;
+  --surface-2: #2b2a27;
+  --line: #35332f;
+  --line-strong: #4a4742;
+  --control: #858279;
+  --text: #ecebe7;
+  --text-2: #a3a09a;
+  --accent: #4fb3b3;
+  --accent-hover: #6cc5c5;
+  --accent-text: #0d1a1a;
+  --accent-soft: #1f3a3a;
+  --focus: #4fb3b3;
+  --ok: #6cc08a;
+  --warn: #d9a441;
+  --err: #e07a7a;
+  --overlay: rgb(0 0 0 / 0.55);
+}
+
+/* ------------------------------------------------------------- token */
+
+/* Azzera la palette e le scale di Tailwind: restano solo i token del progetto. */
 @theme {
   --color-*: initial;
-  --color-accent: #0f6e6e;
-  --color-surface: #ffffff;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
+  --breakpoint-*: initial;
+}
+
+/* I colori puntano alle variabili dei temi, così le classi non hanno varianti `dark:`. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-control: var(--control);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-focus: var(--focus);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-err: var(--err);
+  --color-overlay: var(--overlay);
+}
+
+@theme {
+  /* Spaziatura su scala di 4 px: p-1 = 4px, p-3 = 12px, p-8 = 32px. */
+  --spacing: 4px;
+
+  --radius-1: 3px;
+  --radius-2: 6px;
+
+  /* Nessuna ombra tranne quella dei dialog. */
+  --shadow-dialog: 0 8px 24px rgb(0 0 0 / 0.18);
+
+  --font-ui: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+
+  --text-caps: 11px;
+  --text-caps--line-height: 16px;
+  --text-table: 12.5px;
+  --text-table--line-height: 16px;
+  --text-body: 13px;
+  --text-body--line-height: 20px;
+  --text-title: 15px;
+  --text-title--line-height: 22px;
+
+  /* Microinterazioni brevi (<= 150 ms), solo funzionali. */
+  --ease-out-fast: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 100ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* -------------------------------------------------------------- base */
+
+@layer base {
+  html {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 20px;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    /* Un'app desktop non rimbalza né si seleziona come una pagina web. */
+    overscroll-behavior: none;
+  }
+
+  body {
+    margin: 0;
+    min-width: 960px;
+    min-height: 600px;
+    background: var(--bg);
+    color: var(--text);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Il testo da copiare resta selezionabile: tabella, errori, campi. */
+  input,
+  textarea,
+  [data-selectable] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  /* Focus sempre visibile (WCAG 2.4.7): 2 px con distacco di 2 px. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-1);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button,
+  select,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+}
+
+/* Numeri allineati in colonna: conteggi, date, tabella. */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Intestazione di sezione: maiuscoletto piccolo. */
+@utility caps {
+  font-size: var(--text-caps);
+  line-height: var(--text-caps--line-height);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* Chi chiede meno movimento non ottiene transizioni né animazioni (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

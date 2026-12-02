@@ -171,7 +171,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 7. Design system
 
-- [ ] **7.1 Token, temi e base**
+- [x] **7.1 Token, temi e base** (esito: palette e scale di Tailwind azzerate, utility generate solo dai token; due temi su `data-theme` con le stesse 18 variabili; `pnpm check:contrast` verifica 40 coppie e un test Vitest dimostra che fallisce se un colore è troppo chiaro; aggiunto il token `control` ≥3:1 per i bordi dei campi (WCAG 1.4.11); CSS 2,6 kB gzip. **Non verificato:** l'aspetto reale nella finestra)
   - File: `app/assets/css/main.css`, `nuxt.config.ts` (Tailwind), `app/composables/useTheme.ts`.
   - Criteri: `@theme` con palette azzerata e token di design 8.2; temi chiaro e scuro separati su `data-theme`; "sistema" segue `prefers-color-scheme`; `prefers-reduced-motion` azzera le transizioni; font di sistema, numeri tabulari; script che calcola i contrasti dei token e fallisce sotto 4,5:1 per il testo (WCAG AA).
   - Requisiti: N5.2, N5.3, N6.2, R12.1.

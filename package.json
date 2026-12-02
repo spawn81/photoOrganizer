@@ -19,7 +19,8 @@
     "format:check": "prettier --check .",
     "typecheck": "nuxt typecheck",
     "test": "vitest",
-    "bindings": "cargo test --manifest-path src-tauri/Cargo.toml -p photo-organizer export_bindings"
+    "bindings": "cargo test --manifest-path src-tauri/Cargo.toml -p photo-organizer export_bindings",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "2.13.0",
