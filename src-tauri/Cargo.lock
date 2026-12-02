@@ -2380,6 +2380,7 @@ dependencies = [
  "specta-typescript",
  "tempfile",
  "thiserror 2.0.21",
+ "walkdir",
 ]
 
 [[package]]

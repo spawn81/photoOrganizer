@@ -3,9 +3,11 @@
 //! Questo crate non dipende da Tauri: tutta la logica (date, piano, esecuzione, undo)
 //! si può testare con `cargo test -p photo_core`.
 
+pub mod cancel;
 pub mod date;
 pub mod error;
 pub mod model;
 pub mod paths;
+pub mod scan;
 
 pub use error::{Error, Result};

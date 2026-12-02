@@ -90,7 +90,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: test su radici di unità e cartelle di sistema rifiutate (R11.5); conversione `\\?\` per percorsi lunghi (test condizionato a Windows); `PathRepr` da `OsStr` non UTF-8 (Unix).
   - Requisiti: R11.2, R11.5.
 
-- [ ] **4.2 Scansione**
+- [x] **4.2 Scansione** (nota: il test delle junction è scritto ma gira solo su Windows, quindi lo verifica la CI; i file con nome che inizia per `.` sono ignorati)
   - File: `photo_core/src/scan.rs`.
   - Criteri: con `tempfile`: ricorsiva opzionale; estensioni senza distinzione maiuscole; symlink fuori sorgente non seguiti; junction ignorate (test Windows); `CancelToken` interrompe la scansione; ordine deterministico.
   - Requisiti: R3.2, R5.2, R11.3, N1.4.
