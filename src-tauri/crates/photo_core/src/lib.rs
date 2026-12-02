@@ -9,6 +9,7 @@ pub mod error;
 pub mod layout;
 pub mod model;
 pub mod paths;
+pub mod plan;
 pub mod scan;
 
 pub use error::{Error, Result};

@@ -100,7 +100,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: test per i 4 layout × 12 mesi × `It|Cs`; sanificazione Windows; normalizzazione NFC.
   - Requisiti: R4.1, R4.2, R4.4, R13.3.
 
-- [ ] **4.4 Filtri e pianificazione**
+- [x] **4.4 Filtri e pianificazione** (misura: 100.000 righe sintetiche in ~0,36 s in debug, ma senza I/O su file reali, quindi non rappresenta il tempo su disco)
   - File: `photo_core/src/plan.rs`.
   - Criteri: filtri anno/mese/tipo basati sulla data determinata; nessun filtro = tutto; stati `Ok`, `NoDate`, `Ignored`, `AlreadyInPlace`; destinazione annidata nella sorgente gestita; piano di 100.000 file sintetici costruito in tempi accettabili (misura registrata, non assertiva).
   - Requisiti: R3, R5.3–5.5, R6.3, N1.1.
