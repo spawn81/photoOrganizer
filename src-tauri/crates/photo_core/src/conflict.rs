@@ -148,7 +148,11 @@ fn prefetch_disk_matches(
 }
 
 /// Primo nome libero `stem (n).ext` in `dir`, libero sul disco e nel piano.
-fn free_name(name: &str, dir: &Path, claimed: &HashMap<String, usize>) -> Option<String> {
+pub(crate) fn free_name(
+    name: &str,
+    dir: &Path,
+    claimed: &HashMap<String, usize>,
+) -> Option<String> {
     let (stem, ext) = split_name(name);
     let taken: HashSet<&String> = claimed.keys().collect();
     (1..=10_000).find_map(|n| {

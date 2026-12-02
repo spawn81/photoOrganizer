@@ -332,6 +332,20 @@ pub struct ItemError {
     pub detail: Option<String>,
 }
 
+/// Avanzamento dell'esecuzione, inviato al frontend a intervalli regolari.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
+pub struct ExecProgress {
+    pub done: u32,
+    pub total: u32,
+    pub moved: u32,
+    pub copied: u32,
+    pub skipped: u32,
+    pub duplicates: u32,
+    pub errors: u32,
+    /// Nome del file in lavorazione.
+    pub current: Option<String>,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
 pub struct ExecutionReport {
     pub op_id: String,

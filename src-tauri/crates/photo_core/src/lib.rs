@@ -7,6 +7,7 @@ pub mod cancel;
 pub mod conflict;
 pub mod date;
 pub mod error;
+pub mod exec;
 pub mod fsops;
 pub mod hashing;
 pub mod layout;

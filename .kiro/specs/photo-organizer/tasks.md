@@ -122,7 +122,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: `move_no_overwrite` con `hard_link` + `remove_file`; fallback copia temporanea + `create_new` + `sync_all` + verifica BLAKE3 + rinomina senza sostituzione + ripristino `mtime`; fallback forzabile nei test per simulare un altro volume; destinazione esistente → errore, mai sovrascrittura.
   - Requisiti: R7.3, R7.5, R11.4, R11.7.
 
-- [ ] **5.2 Esecuzione con avanzamento e cancellazione**
+- [x] **5.2 Esecuzione con avanzamento e cancellazione**
   - File: `photo_core/src/exec.rs`.
   - Criteri: trait `ProgressSink` con throttle a 20 eventi/s; `CancelToken` controllato tra file, nessun file parziale o temporaneo residuo; errori per file raccolti senza fermare il resto; esecuzione solo delle righe non escluse e non `Skip`; ricontrollo della destinazione prima di scrivere.
   - Requisiti: R8, R11.1, R11.6, R7.5.

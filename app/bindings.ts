@@ -35,6 +35,19 @@ export type ExcludeTarget = ({ Ids: number[] }) & { Matching?: never } |
 /**  Tutte le righe che soddisfano la richiesta (es. "tutti i duplicati"). */
 ({ Matching: PlanQuery }) & { Ids?: never };
 
+/**  Avanzamento dell'esecuzione, inviato al frontend a intervalli regolari. */
+export type ExecProgress = {
+	done: number,
+	total: number,
+	moved: number,
+	copied: number,
+	skipped: number,
+	duplicates: number,
+	errors: number,
+	/**  Nome del file in lavorazione. */
+	current: string | null,
+};
+
 export type ExecutionReport = {
 	op_id: string,
 	moved: number,

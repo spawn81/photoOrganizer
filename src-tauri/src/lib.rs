@@ -21,6 +21,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
         .typ::<PlanQuery>()
         .typ::<PlanPage>()
         .typ::<ExcludeTarget>()
+        .typ::<ExecProgress>()
 }
 
 pub fn run() {
