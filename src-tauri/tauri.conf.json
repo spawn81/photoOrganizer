@@ -54,6 +54,22 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "category": "Photography",
+    "shortDescription": "Ordina foto e video in cartelle per data",
+    "longDescription": "Organizzatore Foto ordina foto e video in cartelle per data di scatto, con anteprima, gestione dei conflitti e annullamento.",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "nsis": {
+        "languages": [
+          "Italian",
+          "Czech"
+        ],
+        "displayLanguageSelector": true,
+        "installMode": "currentUser"
+      }
+    }
   }
 }

@@ -1,0 +1,136 @@
+name: Release
+
+# Si avvia spingendo un tag `vX.Y.Z`. Crea una release in BOZZA con gli installer allegati:
+# l'utente la controlla e la pubblica a mano.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verifica del tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Il tag coincide con la versione di package.json
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$expected" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Il tag è $GITHUB_REF_NAME ma package.json dice $expected. Usa 'pnpm version:set X.Y.Z', fai il commit e crea il tag giusto."
+            exit 1
+          fi
+      - name: Versione allineata in tutti i file
+        run: node scripts/sync-version.mjs --check
+
+  build:
+    name: Installer (${{ matrix.name }})
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows (NSIS)
+            os: windows-latest
+            args: --bundles nsis
+          - name: macOS (universale)
+            os: macos-latest
+            args: --target universal-apple-darwin --bundles app,dmg
+    env:
+      # Vero solo se i secrets della firma esistono: senza, la build non è firmata ma funziona.
+      HAS_APPLE_SIGNING: ${{ secrets.APPLE_CERTIFICATE != '' }}
+      HAS_WINDOWS_SIGNING: ${{ secrets.WINDOWS_CERTIFICATE != '' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Target Rust per l'app universale di macOS
+        if: matrix.os == 'macos-latest'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+        working-directory: src-tauri
+
+      - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: src-tauri
+          # Le due architetture di macOS non devono condividere la stessa cache.
+          key: ${{ matrix.name }}
+
+      - run: pnpm install --frozen-lockfile
+
+      # ---- Firma (opzionale) -------------------------------------------------------
+      # Ogni passo gira solo se il relativo secret è presente. Vedi il README per l'elenco.
+      - name: Firma macOS (certificato e notarizzazione)
+        if: matrix.os == 'macos-latest' && env.HAS_APPLE_SIGNING == 'true'
+        shell: bash
+        run: |
+          {
+            echo "APPLE_CERTIFICATE=${{ secrets.APPLE_CERTIFICATE }}"
+            echo "APPLE_CERTIFICATE_PASSWORD=${{ secrets.APPLE_CERTIFICATE_PASSWORD }}"
+            echo "APPLE_SIGNING_IDENTITY=${{ secrets.APPLE_SIGNING_IDENTITY }}"
+            echo "APPLE_ID=${{ secrets.APPLE_ID }}"
+            echo "APPLE_PASSWORD=${{ secrets.APPLE_PASSWORD }}"
+            echo "APPLE_TEAM_ID=${{ secrets.APPLE_TEAM_ID }}"
+          } >> "$GITHUB_ENV"
+
+      - name: Importa il certificato Windows
+        id: win_cert
+        if: matrix.os == 'windows-latest' && env.HAS_WINDOWS_SIGNING == 'true'
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          New-Item -ItemType directory -Path certificate | Out-Null
+          Set-Content -Path certificate/tempCert.txt -Value $env:WINDOWS_CERTIFICATE
+          certutil -decode certificate/tempCert.txt certificate/certificate.pfx | Out-Null
+          Remove-Item -Path certificate -Include tempCert.txt
+          $pwd = ConvertTo-SecureString -String $env:WINDOWS_CERTIFICATE_PASSWORD -Force -AsPlainText
+          $cert = Import-PfxCertificate -FilePath certificate/certificate.pfx -CertStoreLocation Cert:\CurrentUser\My -Password $pwd
+          # La configurazione di firma va in un file, così `args` non contiene JSON con virgolette.
+          $conf = @{ bundle = @{ windows = @{ certificateThumbprint = $cert.Thumbprint; digestAlgorithm = 'sha256' } } } | ConvertTo-Json -Depth 5
+          $path = Join-Path $env:GITHUB_WORKSPACE 'signing.conf.json'
+          Set-Content -Path $path -Value $conf
+          "config=$path" >> $env:GITHUB_OUTPUT
+
+      - name: Build e bozza di release
+        uses: tauri-apps/tauri-action@v1.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: Organizzatore Foto ${{ github.ref_name }}
+          releaseBody: Vedi gli allegati per scaricare l'installer. Se l'installer non è firmato, il sistema mostrerà un avviso (vedi il README).
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }} ${{ steps.win_cert.outputs.config != '' && format('--config {0}', steps.win_cert.outputs.config) || '' }}
+
+      - name: Dimensione degli installer
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Installer (${{ matrix.name }})"
+            echo
+            echo '| File | Dimensione |'
+            echo '|---|---|'
+            find src-tauri/target -path '*/bundle/*' \( -name '*.exe' -o -name '*.dmg' \) -type f 2>/dev/null | while read -r f; do
+              size=$(du -h "$f" | cut -f1)
+              echo "| $(basename "$f") | $size |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

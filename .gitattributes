@@ -1,0 +1,5 @@
+# Fine riga uniformi su ogni sistema: Prettier, i binding generati e i test li confrontano.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary

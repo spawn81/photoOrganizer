@@ -268,22 +268,22 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: la versione di `package.json` viene scritta in `[workspace.package]` e verificata in `tauri.conf.json`; il controllo fallisce se divergono.
   - Requisiti: N7.3.
 
-- [ ] **12.2 `ci.yml`**
+- [x] **12.2 `ci.yml`** (tutti i passi del workflow eseguiti in locale su macOS con esito positivo; `actionlint` 1.7.12 senza segnalazioni; azioni fissate ai tag esatti. **Non verificato:** l'esecuzione reale su GitHub e su Windows; `.gitattributes` forza `eol=lf` perché con CRLF Prettier e il confronto dei binding fallirebbero)
   - File: `.github/workflows/ci.yml`.
   - Criteri: matrice `windows-latest`, `macos-latest`; `prettier --check`, ESLint, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `vitest --run`, `cargo test --workspace`, controllo binding, controllo versione; cache `~/.cargo`, `target` e pnpm; Node da `.nvmrc`, Rust da `rust-toolchain.toml`; action pinnate ai tag di design 1; verde su una PR di prova.
   - Requisiti: N7.1, N7.4, N4.4.
 
-- [ ] **12.3 `release.yml`**
+- [x] **12.3 `release.yml`** (verifica del tag, matrice Windows (NSIS) e macOS (universale), bozza di release, dimensioni nel riepilogo, firma condizionata ai secrets, `actionlint` pulito. **Non verificato:** nessuna esecuzione su GitHub, la build universale macOS, i passi di firma con certificati reali. Su macOS ho provato la build di release host: `.app` 8,4 MiB, `.dmg` 3,5 MiB)
   - File: `.github/workflows/release.yml`.
   - Criteri: su tag `v*`; blocco se il tag non coincide con `package.json`; `windows-latest` con NSIS; `macos-latest` con `universal-apple-darwin`; `tauri-action` con bozza di release e artefatti allegati; passo di firma condizionato alla presenza dei secrets (build non firmata funzionante); dimensioni degli artefatti nel riepilogo del job.
   - Requisiti: N7.2, N7.5.
 
-- [ ] **12.4 Configurazione Windows**
+- [x] **12.4 Configurazione Windows** (NSIS con `Italian` e `Czech` e selettore di lingua, `embedBootstrapper` per WebView2, icone `.ico`/`.icns` già generate, `productName` e `identifier` coerenti. **Non verificato:** l'installer Windows non è mai stato costruito né provato)
   - File: `tauri.conf.json`, `src-tauri/icons/*`.
   - Criteri: `bundle.windows.nsis.languages` con italiano e ceco (nomi verificati nella documentazione); `webviewInstallMode` deciso e documentato; icone `.ico` e `.icns` generate con `tauri icon`; `productName` e `identifier` coerenti.
   - Requisiti: N7.2.
 
-- [ ] **12.5 README**
+- [x] **12.5 README** (avvio, release, artefatti, secrets, SmartScreen e Gatekeeper, pesi misurati, limiti noti)
   - File: `README.md`.
   - Criteri: come avviare in sviluppo; come lanciare una release (bump, tag, push); dove scaricare gli artefatti; secrets documentati; avviso SmartScreen e Gatekeeper; budget di peso misurati; nota sulle traduzioni ceche; formati supportati e limiti dei video.
   - Requisiti: N7.

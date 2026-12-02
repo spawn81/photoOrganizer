@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Controlli (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      # La versione di pnpm viene da `packageManager` in package.json.
+      - uses: pnpm/action-setup@v6.1.1
+
+      # La versione di Node viene da .nvmrc, la stessa usata in locale e nella release.
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # La toolchain Rust (con rustfmt e clippy) viene da rust-toolchain.toml: rustup la
+      # installa alla prima chiamata a cargo. Cache di ~/.cargo e di src-tauri/target.
+      - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: src-tauri
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Versione allineata (package.json, Cargo.toml, Cargo.lock, tauri.conf.json)
+        run: pnpm version:check
+
+      - name: Formattazione (Prettier)
+        run: pnpm format:check
+
+      - name: Lint (ESLint)
+        run: pnpm lint
+
+      - name: Formattazione (rustfmt)
+        run: cargo fmt --check
+        working-directory: src-tauri
+
+      # Tauri vuole che la cartella del frontend esista anche per compilare i test.
+      - name: Build del frontend
+        run: pnpm generate
+
+      - name: Tipi (vue-tsc)
+        run: pnpm typecheck
+
+      - name: Lint (clippy)
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        working-directory: src-tauri
+
+      - name: Test frontend (Vitest)
+        run: pnpm test --run
+
+      - name: Test Rust
+        run: cargo test --workspace --locked
+        working-directory: src-tauri
+
+      # `cargo test` rigenera app/bindings.ts: se differisce da quello committato, i tipi
+      # Rust e quelli TypeScript non sono allineati.
+      - name: Binding TypeScript aggiornati
+        run: git diff --exit-code -- app/bindings.ts
