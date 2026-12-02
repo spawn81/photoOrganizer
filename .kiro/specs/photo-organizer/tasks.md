@@ -263,7 +263,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 12. CI/CD, versione e README
 
-- [ ] **12.1 Versione unica**
+- [x] **12.1 Versione unica** (esito: `pnpm version:set X.Y.Z` aggiorna package.json, Cargo.toml e Cargo.lock; `pnpm version:check` fallisce se divergono; provato con un bump reale a 0.2.0 seguito da `cargo metadata --locked`, poi ripristinato)
   - File: `scripts/sync-version.mjs`, script `pnpm version:sync`, `--check`.
   - Criteri: la versione di `package.json` viene scritta in `[workspace.package]` e verificata in `tauri.conf.json`; il controllo fallisce se divergono.
   - Requisiti: N7.3.
