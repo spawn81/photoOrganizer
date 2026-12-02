@@ -137,7 +137,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: ripristina spostamenti e rimuove copie; salta e segnala file modificati (dimensione o `mtime`); non sovrascrive se l'origine è occupata; rimuove solo le cartelle create e vuote; secondo `undo_last` sullo stesso manifest non fa nulla.
   - Requisiti: R9.3–R9.6.
 
-- [ ] **5.5 Impostazioni**
+- [x] **5.5 Impostazioni**
   - File: `photo_core/src/settings.rs`.
   - Criteri: default; scrittura atomica; file corrotto o versione sconosciuta → default e avviso; campi di design 6.7.
   - Requisiti: R12, R13.2.

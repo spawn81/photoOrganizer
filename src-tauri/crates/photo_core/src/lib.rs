@@ -16,6 +16,7 @@ pub mod model;
 pub mod paths;
 pub mod plan;
 pub mod scan;
+pub mod settings;
 pub mod undo;
 pub mod view;
 
