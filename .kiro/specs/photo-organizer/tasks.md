@@ -69,7 +69,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: test a tabella con tutti i casi di design 6.1 (inclusi mese 13, 30 febbraio, numero lungo senza data, anno fuori intervallo) e i pattern di R2.3.
   - Requisiti: R2.3, R2.4.
 
-- [ ] **3.2 Data da EXIF e metadati video**
+- [x] **3.2 Data da EXIF e metadati video** (esito: JPEG, PNG (`eXIf`), MP4 e MOV letti con `nom-exif` 3.8.0. Le fixture sono costruite nei test con byte conformi alle specifiche, non sono file di fotocamere reali. **Limiti non verificati:** il tag Apple `com.apple.quicktime.creationdate` (ora locale con fuso) e i file reali di fotocamere/telefoni, da provare a mano con foto vere; JPEG sotto ~100 byte non si leggono da file)
   - File: `photo_core/src/date/exif.rs`, `tests/fixtures/{*.jpg,*.png,*.mp4,*.mov}` (piccole, con data nota, più un file corrotto).
   - Criteri:
     - JPEG e PNG con `DateTimeOriginal` restituiscono la data attesa; ignora il fuso.
