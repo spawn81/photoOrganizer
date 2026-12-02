@@ -21,6 +21,10 @@ pub enum Error {
     VerifyFailed,
     #[error("versione del manifest sconosciuta: {0}")]
     ManifestVersion(u32),
+    #[error("manifest non valido: {0}")]
+    ManifestInvalid(String),
+    #[error("nessuna operazione da annullare")]
+    NothingToUndo,
     #[error("operazione annullata")]
     Cancelled,
     #[error("errore di I/O: {0}")]
@@ -47,6 +51,8 @@ impl Error {
             Error::DestinationChanged => "destination_changed",
             Error::VerifyFailed => "verify_failed",
             Error::ManifestVersion(_) => "manifest_version",
+            Error::ManifestInvalid(_) => "manifest_invalid",
+            Error::NothingToUndo => "nothing_to_undo",
             Error::Cancelled => "cancelled",
             Error::Io(_) => "io",
         }

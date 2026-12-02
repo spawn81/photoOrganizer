@@ -127,7 +127,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: trait `ProgressSink` con throttle a 20 eventi/s; `CancelToken` controllato tra file, nessun file parziale o temporaneo residuo; errori per file raccolti senza fermare il resto; esecuzione solo delle righe non escluse e non `Skip`; ricontrollo della destinazione prima di scrivere.
   - Requisiti: R8, R11.1, R11.6, R7.5.
 
-- [ ] **5.3 Manifest**
+- [x] **5.3 Manifest** (nota: se l'esecuzione non cambia il disco non si scrive alcun manifest; R9.1 aggiornato)
   - File: `photo_core/src/manifest.rs`.
   - Criteri: scrittura atomica nella cartella dati; scritto sempre (anche con annullamento ed errori); `schema_version = 1`; conserva gli ultimi 10; lettura rifiuta versione sconosciuta con `ManifestVersion`.
   - Requisiti: R9.1, R9.2, R9.7, R9.8.

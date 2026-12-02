@@ -92,7 +92,7 @@ Il match per sottostringa sul nome è fragile ("01" compare ovunque). Mancano an
 
 ## R9. Undo
 
-1. Alla fine di ogni esecuzione (anche annullata o con errori) il sistema deve scrivere un manifest JSON con versione dello schema, data, modalità e per ogni operazione percorso di origine e di destinazione.
+1. Alla fine di ogni esecuzione che ha modificato il disco (anche annullata o con errori) il sistema deve scrivere un manifest JSON con versione dello schema, data, modalità e per ogni operazione percorso di origine e di destinazione. Se l'esecuzione non ha spostato né copiato alcun file, non scrive il manifest, così "Annulla operazione" non si riferisce mai a un'operazione vuota.
 2. Il sistema deve salvare il manifest su disco nella cartella dati dell'app, così che l'undo funzioni dopo la chiusura dell'app.
 3. Quando l'utente preme "Annulla operazione", il sistema deve riportare i file spostati alla posizione originale e, per le copie, rimuovere le copie create.
 4. Prima di ripristinare un file, il sistema deve verificare che la destinazione sia ancora presente e invariata (dimensione e data di modifica). Se non lo è, deve saltare quel file e segnalarlo.

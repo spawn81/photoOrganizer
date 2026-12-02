@@ -316,7 +316,7 @@ static OP_COUNTER: AtomicU32 = AtomicU32::new(0);
 pub fn new_op_id() -> String {
     let n = OP_COUNTER.fetch_add(1, Ordering::Relaxed);
     format!(
-        "{}-{}-{n}",
+        "{}-{}-{n:06}",
         chrono::Local::now().format("%Y%m%d-%H%M%S"),
         std::process::id()
     )

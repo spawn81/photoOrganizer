@@ -11,6 +11,7 @@ pub mod exec;
 pub mod fsops;
 pub mod hashing;
 pub mod layout;
+pub mod manifest;
 pub mod model;
 pub mod paths;
 pub mod plan;
