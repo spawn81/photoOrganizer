@@ -5,6 +5,11 @@
   "type": "module",
   "description": "Organizzatore Foto: ordina foto e video per data",
   "license": "GPL-3.0-only",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": "22.17.1",
+    "pnpm": "12.23.0"
+  },
   "scripts": {
     "dev": "nuxt dev",
     "generate": "nuxt generate",

@@ -17,9 +17,9 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
     - `pnpm tauri dev` apre la finestra (verifica manuale su macOS).
   - Requisiti: N7.
 
-- [ ] **1.2 Pin delle versioni e lockfile**
+- [x] **1.2 Pin delle versioni e lockfile** (esito: `pnpm install --frozen-lockfile` e `cargo build --locked` ok; Node 22.17.1 regge Nuxt 4.4.8 nonostante avvisi `engines` su dipendenze transitive che chiedono ≥22.18)
   - Obiettivo: ambiente riproducibile.
-  - File: `package.json` (`engines`, `packageManager`, dipendenze esatte), `.nvmrc` (22.17.1), `src-tauri/rust-toolchain.toml` (1.100.1), `src-tauri/Cargo.toml` (`rust-version = "1.83"`, versioni esatte con `=`), `pnpm-lock.yaml`, `Cargo.lock`.
+  - File: `package.json` (`engines`, `packageManager`, dipendenze esatte), `.nvmrc` (22.17.1), `rust-toolchain.toml` alla radice (1.100.1), `src-tauri/Cargo.toml` (`rust-version = "1.83"`, versioni esatte con `=`), `pnpm-lock.yaml`, `Cargo.lock`.
   - Criteri:
     - Nessun `^` o `~` in `package.json`; nessun requisito senza `=` in `Cargo.toml` per le dipendenze dirette.
     - `pnpm install --frozen-lockfile` e `cargo build` passano da pulito.

@@ -10,7 +10,7 @@ Versioni lette da registro npm e crates.io il 2 dicembre 2026. Da pinnare esatte
 |---|---|---|
 | Node | 22.17.1 (`.nvmrc`, `engines`) | Versione installata. |
 | Gestore pacchetti | pnpm 12.23.0 (`packageManager`) | Già installato, nessun lockfile preesistente. |
-| Rust | 1.100.1 (`rust-toolchain.toml`), `rust-version = "1.83"` | 1.83 è l'MSRV di `nom-exif` 3.x. |
+| Rust | 1.100.1 (`rust-toolchain.toml` alla radice), `rust-version = "1.83"` | 1.83 è l'MSRV di `nom-exif` 3.x. |
 | Tauri | `tauri` 2.13.0, `tauri-build` 2.8.0, `@tauri-apps/cli` 2.13.0, `@tauri-apps/api` 2.13.0 | Ultime stabili. |
 | Plugin Tauri | `tauri-plugin-dialog` 2.9.0, `tauri-plugin-opener` 2.7.3 (solo lato Rust) | Vedi 5. **`store` e `fs` non servono**: le impostazioni stanno in Rust. |
 | Nuxt | 4.4.8 | Ultima compatibile con Node 22.17.1 (la 4.5+ richiede ≥22.19). |
@@ -64,6 +64,7 @@ photoOrganizer/
   package.json            # unica fonte della versione, engines, packageManager
   pnpm-lock.yaml
   .nvmrc                  # 22.17.1
+  rust-toolchain.toml     # 1.100.1 (alla radice, così lo trovano anche CI e comandi dalla radice)
   nuxt.config.ts
   app/                    # Nuxt 4: solo presentazione e stato
     app.vue               # unica schermata, nessuna pagina: `pages/` assente, quindi senza vue-router
@@ -74,7 +75,6 @@ photoOrganizer/
     bindings.ts           # GENERATO da tauri-specta
   src-tauri/
     Cargo.toml            # [workspace] + package dell'app
-    rust-toolchain.toml
     tauri.conf.json
     build.rs              # tauri_build con permessi per i comandi dell'app
     capabilities/default.json
