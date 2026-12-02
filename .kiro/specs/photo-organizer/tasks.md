@@ -85,7 +85,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 4. `photo_core`: scansione e piano
 
-- [ ] **4.1 Percorsi e cartelle vietate**
+- [x] **4.1 Percorsi e cartelle vietate** (nota: APFS rifiuta nomi non UTF-8, quindi quel test su disco salta su macOS; il caso resta coperto a livello di `PathRepr`)
   - File: `photo_core/src/paths.rs`.
   - Criteri: test su radici di unità e cartelle di sistema rifiutate (R11.5); conversione `\\?\` per percorsi lunghi (test condizionato a Windows); `PathRepr` da `OsStr` non UTF-8 (Unix).
   - Requisiti: R11.2, R11.5.

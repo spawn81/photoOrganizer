@@ -6,5 +6,6 @@
 pub mod date;
 pub mod error;
 pub mod model;
+pub mod paths;
 
 pub use error::{Error, Result};

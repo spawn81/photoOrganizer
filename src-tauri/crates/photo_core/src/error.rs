@@ -24,7 +24,16 @@ pub enum Error {
     #[error("operazione annullata")]
     Cancelled,
     #[error("errore di I/O: {0}")]
-    Io(#[from] std::io::Error),
+    Io(std::io::Error),
+}
+
+impl From<std::io::Error> for Error {
+    fn from(e: std::io::Error) -> Self {
+        match e.kind() {
+            std::io::ErrorKind::PermissionDenied => Error::PermissionDenied,
+            _ => Error::Io(e),
+        }
+    }
 }
 
 impl Error {
@@ -58,5 +67,11 @@ mod tests {
     fn io_si_converte_con_from() {
         let e: Error = std::io::Error::from(std::io::ErrorKind::NotFound).into();
         assert_eq!(e.code(), "io");
+    }
+
+    #[test]
+    fn permesso_negato_ha_un_codice_proprio() {
+        let e: Error = std::io::Error::from(std::io::ErrorKind::PermissionDenied).into();
+        assert_eq!(e.code(), "permission_denied");
     }
 }
