@@ -159,7 +159,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: `Channel<ScanEvent|PlanEvent|ExecEvent>` tipizzati; throttle a 20/s verificato con test su un `ProgressSink` simulato; `cancel_operation` ferma scansione, piano ed esecuzione.
   - Requisiti: R8.2, R8.3, N1.2.
 
-- [ ] **6.3 Capabilities e CSP**
+- [x] **6.3 Capabilities e CSP** (esito: permessi generati da `AppManifest::commands`, capability con `core:default` più i 13 permessi `allow-*`, nessun plugin fs/shell/store/http, dialog e opener usati solo da Rust; 3 test verificano che comandi, `build.rs` e capability restino allineati e che la CSP resti restrittiva; l'app si avvia senza errori. **Non verificato:** assenza di avvisi CSP nella console del webview e funzionamento del drag & drop con i soli permessi di `core:default`, da provare a occhio con la UI nel task 8.2)
   - File: `src-tauri/capabilities/default.json`, `build.rs` (`AppManifest::commands`), `tauri.conf.json`.
   - Criteri: nessun plugin `fs`, `shell`, `store`; nessun permesso `dialog`/`opener` per il frontend; `core:default` più i soli permessi dei comandi; CSP di design 5 senza risorse remote; il drag & drop funziona con il minimo permesso (esito scritto nel design); nessun avviso CSP nella console durante l'uso.
   - Requisiti: N2.

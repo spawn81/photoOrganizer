@@ -1,7 +1,24 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permessi minimi della finestra principale",
-  "windows": ["main"],
-  "permissions": ["core:default"]
+  "description": "Permessi minimi della finestra principale: solo i comandi dell'app, nessun accesso diretto a file, shell, dialog o opener.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "allow-pick-folder",
+    "allow-validate-folder",
+    "allow-scan-folder",
+    "allow-build-plan",
+    "allow-query-plan",
+    "allow-set-excluded",
+    "allow-execute-plan",
+    "allow-cancel-operation",
+    "allow-undo-last",
+    "allow-last-manifest",
+    "allow-open-folder",
+    "allow-load-settings",
+    "allow-save-settings"
+  ]
 }

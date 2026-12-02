@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-excluded"
+description = "Enables the set_excluded command without any pre-configured scope."
+commands.allow = ["set_excluded"]
+
+[[permission]]
+identifier = "deny-set-excluded"
+description = "Denies the set_excluded command without any pre-configured scope."
+commands.deny = ["set_excluded"]

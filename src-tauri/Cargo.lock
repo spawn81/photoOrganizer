@@ -2649,6 +2649,7 @@ version = "0.1.0"
 dependencies = [
  "photo_core",
  "serde",
+ "serde_json",
  "specta",
  "specta-typescript",
  "tauri",
