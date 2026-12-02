@@ -26,7 +26,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
     - I lockfile sono committati.
   - Requisiti: N7.4.
 
-- [ ] **1.3 Verifica delle compatibilità aperte**
+- [x] **1.3 Verifica delle compatibilità aperte** (esiti in `design.md`: Tailwind ok; ESLint 10 ok; TS 7 **non** compatibile con `vue-tsc`, si resta su 5.9.3; `tauri-specta` rc.29 ok; versione da `package.json` ok)
   - Obiettivo: chiudere i punti "da verificare" di `design.md` e annotarne l'esito in `design.md` (sezione 1 e 11).
   - File: `design.md`.
   - Criteri, ciascuno con esito scritto (ok o ripiego adottato):

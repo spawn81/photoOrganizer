@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+/* Token di prova: i valori definitivi arrivano nel task 7.1. */
+@theme {
+  --color-*: initial;
+  --color-accent: #0f6e6e;
+  --color-surface: #ffffff;
+}

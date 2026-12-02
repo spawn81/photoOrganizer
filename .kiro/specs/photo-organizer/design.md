@@ -16,13 +16,13 @@ Versioni lette da registro npm e crates.io il 2 dicembre 2026. Da pinnare esatte
 | Nuxt | 4.4.8 | Ultima compatibile con Node 22.17.1 (la 4.5+ richiede ≥22.19). |
 | Vite | quella dichiarata da Nuxt 4.4.8 (7.3.x), **non** la 8 | Nuxt 4.4.8 dipende da `vite ^7.3.3`. Non aggiungo Vite come dipendenza diretta. |
 | Vue | 3.5.46 | |
-| TypeScript | 5.9.3 | La 7.0.2 è il compilatore nativo, che non posso dare per compatibile con `vue-tsc` 3.3.14 (peer `typescript >=5`). **Da verificare** nel task 1; se funziona si passa alla 7. |
-| Test/lint | Vitest 5.1.2, ESLint 10.16.0 (`@nuxt/eslint` 1.17.0, **da verificare** con ESLint 10), Prettier 3.10.1, `@vue/test-utils` 2.6.0, `happy-dom` 21.0.4 | Node richiesto da Vitest e ESLint è soddisfatto. |
+| TypeScript | 5.9.3 | **Verificato (task 1.3):** con TS 7.0.2 `vue-tsc` 3.3.14 fallisce con `ERR_PACKAGE_PATH_NOT_EXPORTED` su `typescript/lib/tsc`. Si resta sulla 5.9.3; la 7 si riprova quando `vue-tsc` la supporta. |
+| Test/lint | Vitest 5.1.2, ESLint 10.16.0 (`@nuxt/eslint` 1.17.0, **verificato** con ESLint 10.16.0 nel task 1.3), Prettier 3.10.1, `@vue/test-utils` 2.6.0, `happy-dom` 21.0.4 | Node richiesto da Vitest e ESLint è soddisfatto. |
 | i18n | Nessun modulo: `app/i18n/{it,cs}.json` + composable `useT()` (~40 righe) con `Intl.PluralRules`, `Intl.DateTimeFormat`, `Intl.NumberFormat` | Due lingue non giustificano il peso e il rischio di compatibilità di un modulo. Il ceco ha 4 categorie di plurale (`one`, `few`, `many`, `other`): `Intl.PluralRules('cs')` le fornisce, e `useT()` accetta le chiavi `chiave.one/few/many/other`. Aggiungere una lingua significa un nuovo file JSON. Se servissero più lingue o formati complessi, si passa a `vue-i18n`. |
 | Tabella virtuale | `@tanstack/vue-virtual` 3.13.57 | Headless, nessun look predefinito. |
-| Stile | Tailwind 4.3.5 con `@tailwindcss/vite` 4.3.5 (supporta Vite 7), token definiti in `@theme` | Genera solo le classi usate. Nessuna libreria di componenti, nessun preset di colori di default: la palette di Tailwind viene azzerata (`--color-*: initial`) e sostituita dai token di 8.2. Controlli nativi (`select`, `input`, `dialog`) stilizzati da zero. |
+| Stile | Tailwind 4.3.5 con `@tailwindcss/vite` 4.3.5 (**verificato** con il Vite 7.3.8 di Nuxt 4.4.8), token definiti in `@theme` | Genera solo le classi usate. Nessuna libreria di componenti, nessun preset di colori di default: la palette di Tailwind viene azzerata (`--color-*: initial`) e sostituita dai token di 8.2. Controlli nativi (`select`, `input`, `dialog`) stilizzati da zero. |
 | EXIF + video | **`nom-exif` 3.8.0** | Vedi 1.1. |
-| Binding TS | **`tauri-specta` 2.0.0-rc.29** con `specta =2.0.0-rc.28`, `specta-typescript` 0.0.15 | Vedi 1.2. |
+| Binding TS | **`tauri-specta` 2.0.0-rc.29** (**verificato** con `tauri` 2.13.0: compila e genera `bindings.ts`) con `specta =2.0.0-rc.28`, `specta-typescript` 0.0.15 | Vedi 1.2. |
 | Hash | `blake3` 1.8.9 | |
 | Altri crate | `thiserror` 2.0.21, `tracing` 0.1.44, `tracing-appender` 0.2.5, `tempfile` 3.27.0, `regex` 1.13.2, `walkdir` 2.5.1 | `chrono`, `serde`, `filetime`, `uuid` da fissare nel task 1. |
 | Actions | `actions/checkout` v7.0.1, `actions/setup-node` v7.2.0, `pnpm/action-setup` v6.1.1, `Swatinem/rust-cache` v2.9.3, `tauri-apps/tauri-action` v1.0.0 | Ultimi tag. Vengono pinnati al tag esatto. |
@@ -387,7 +387,7 @@ Tab order lineare sinistra → tabella → barra; focus ring 2 px `--focus` con 
 
 ## 10. CI/CD (N7)
 
-**Versione unica:** `package.json` → `version`. `scripts/sync-version.mjs` scrive la stessa versione in `[workspace.package]` di `src-tauri/Cargo.toml` (con `version.workspace = true` nei crate) e verifica `tauri.conf.json`. Il campo `version` di `tauri.conf.json` punta a `../package.json`, se supportato (**da verificare** nel task 12; altrimenti lo script lo scrive). Il job `ci` esegue `node scripts/sync-version.mjs --check`.
+**Versione unica:** `package.json` → `version`. `scripts/sync-version.mjs` scrive la stessa versione in `[workspace.package]` di `src-tauri/Cargo.toml` (con `version.workspace = true` nei crate) e verifica `tauri.conf.json`. Il campo `version` di `tauri.conf.json` punta a `../package.json` (**verificato** nel task 1.3: il bundle macOS riporta la versione di `package.json`). Resta da sincronizzare solo `Cargo.toml`. Il job `ci` esegue `node scripts/sync-version.mjs --check`.
 
 **`ci.yml`** (push e PR; matrice `windows-latest`, `macos-latest`):
 `checkout` → `pnpm/action-setup` → `setup-node` (da `.nvmrc`, cache pnpm) → toolchain Rust da `rust-toolchain.toml` → `Swatinem/rust-cache` (workspace `src-tauri`) → `pnpm install --frozen-lockfile` → `prettier --check`, `eslint` → `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` → `vitest --run`, `cargo test --workspace` → controllo dei binding generati (`git diff --exit-code app/bindings.ts`) → controllo versione.
@@ -408,10 +408,10 @@ Tab order lineare sinistra → tabella → barra; focus ring 2 px `--focus` con 
 | `nom-exif` non legge una fixture PNG o video | La fonte passa al nome file o alla data di modifica; si dichiara nel README il formato non coperto. |
 | TypeScript 7 non compatibile con `vue-tsc` | Resta la 5.9.3. |
 | `@nuxt/eslint` non compatibile con Nuxt 4.4.8 / ESLint 10 | ESLint 9 con config piatta. |
-| `@tailwindcss/vite` con il Vite 7 di Nuxt | Peer dichiarato `^5.2 \|\| ^6 \|\| ^7 \|\| ^8`; si prova nel task 1 con `pnpm generate`. Ripiego: PostCSS (`@tailwindcss/postcss`). |
+| Dipendenze transitive di Nuxt 4.4.8 (`ast-kit`, `@babel/parser` 8) dichiarano Node ≥22.18 | Nessun errore osservato su Node 22.17.1 (`generate`, `dev`, `typecheck`, `eslint` ok). Se compare un problema, aggiornare Node a 22.22.3 o superiore (scelta A) o fissare quelle versioni con `pnpm.overrides`. |
 | Hard link non supportato dal filesystem | Percorso copia+verifica+rimozione (6.5). |
 | 100k righe | Righe in Rust, finestre da `query_plan`, nessun array completo in JS. |
-| `frontendDist` di Nuxt 4 non è `dist` | Verificato nel task 1 con `pnpm generate`; la guida Tauri per Nuxt ne mostra solo la config Nuxt, non il percorso. Si usa `../.output/public` finché non si prova il contrario. |
+| `frontendDist` di Nuxt 4 | **Verificato:** `pnpm generate` produce `.output/public` (e `dist` come link simbolico); si usa `../.output/public`. |
 
 ## 12. Differenze rispetto a `requirements.md`
 
