@@ -1,10 +1,20 @@
-[package]
-name = "photo-organizer"
+[workspace]
+members = ["crates/photo_core"]
+resolver = "2"
+
+[workspace.package]
 version = "0.1.0"
-description = "Organizzatore Foto: ordina foto e video per data"
 edition = "2021"
 rust-version = "1.83"
 license = "GPL-3.0-only"
+
+[package]
+name = "photo-organizer"
+version.workspace = true
+description = "Organizzatore Foto: ordina foto e video per data"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
 publish = false
 
 [lib]

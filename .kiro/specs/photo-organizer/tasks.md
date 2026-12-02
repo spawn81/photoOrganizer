@@ -44,7 +44,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 2. Workspace Rust e binding
 
-- [ ] **2.1 Workspace con `photo_core`**
+- [x] **2.1 Workspace con `photo_core`**
   - Obiettivo: dominio separato da Tauri.
   - File: `src-tauri/Cargo.toml` (`[workspace]`, `[workspace.package]` con `version`), `src-tauri/crates/photo_core/{Cargo.toml,src/lib.rs,src/error.rs}`.
   - Criteri:
