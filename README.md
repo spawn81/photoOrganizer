@@ -68,14 +68,16 @@ git tag v1.2.3
 git push origin main v1.2.3     # il tag avvia il workflow "Release"
 ```
 
-Il workflow verifica che il tag coincida con la versione, costruisce l'installer Windows (NSIS) e l'app macOS universale (`.dmg`), e crea una **release in bozza** su GitHub con gli installer allegati. Dalla pagina _Releases_ del repository controlla la bozza e premi _Publish_.
+Il workflow verifica che il tag coincida con la versione, costruisce l'installer Windows (NSIS) e l'app macOS universale (`.dmg`), e **pubblica subito la release** su GitHub con gli installer allegati. Non c'è un passo di approvazione: il tag è la decisione di rilasciare. Se una build fallisce la release non viene pubblicata; se esce con un difetto, cancella la release e il tag (`git push origin :refs/tags/vX.Y.Z`) e rifai il tag con la versione corretta.
+
+Per una prova usa un tag di prerelease (es. `v0.2.0-rc.1`): la release esce comunque pubblica, quindi cancellala dopo le verifiche.
 
 I workflow usano gli stessi Node e Rust del lavoro locale (`.nvmrc` e `rust-toolchain.toml`). La CI (`ci.yml`) gira su ogni push e pull request, su Windows e macOS.
 
 ### Scaricare gli installer
 
 - Da una release pubblicata: pagina _Releases_ del repository, sezione _Assets_.
-- Da una bozza o da un'esecuzione: scheda _Actions_, esecuzione del workflow, riepilogo del job (riporta la dimensione di ogni installer).
+- Dall'esecuzione del workflow: scheda _Actions_, riepilogo del job (riporta la dimensione di ogni installer).
 
 ### Firma del codice (opzionale)
 

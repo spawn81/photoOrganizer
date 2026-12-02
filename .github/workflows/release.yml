@@ -1,7 +1,7 @@
 name: Release
 
-# Si avvia spingendo un tag `vX.Y.Z`. Crea una release in BOZZA con gli installer allegati:
-# l'utente la controlla e la pubblica a mano.
+# Si avvia spingendo un tag `vX.Y.Z`. Costruisce gli installer e li pubblica subito in una
+# release pubblica: un tag spinto è già la decisione di rilasciare.
 on:
   push:
     tags: ['v*']
@@ -108,7 +108,7 @@ jobs:
           Set-Content -Path $path -Value $conf
           "config=$path" >> $env:GITHUB_OUTPUT
 
-      - name: Build e bozza di release
+      - name: Build e release
         uses: tauri-apps/tauri-action@v1.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -116,7 +116,7 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: Organizzatore Foto ${{ github.ref_name }}
           releaseBody: Vedi gli allegati per scaricare l'installer. Se l'installer non è firmato, il sistema mostrerà un avviso (vedi il README).
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }} ${{ steps.win_cert.outputs.config != '' && format('--config {0}', steps.win_cert.outputs.config) || '' }}
 
