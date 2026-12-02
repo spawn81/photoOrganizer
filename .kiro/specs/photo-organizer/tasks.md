@@ -78,7 +78,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
     - Se `nom-exif` non legge una fixture, l'esito viene scritto nel README e nel design (rischio 11).
   - Requisiti: R2.1, R2.6, R2.7.
 
-- [ ] **3.3 Orchestrazione delle fonti**
+- [x] **3.3 Orchestrazione delle fonti**
   - File: `photo_core/src/date/{mod,mtime}.rs`.
   - Criteri: priorità EXIF/video → nome → data di modifica; con fallback disattivato un file senza altre fonti dà `NoDate`; ogni data riporta la `DateSource`.
   - Requisiti: R2.1, R2.2, R2.5.
