@@ -1,4 +1,4 @@
-import { computed, ref, shallowRef } from 'vue'
+import { computed, hasInjectionContext, inject, ref, shallowRef, type InjectionKey } from 'vue'
 import type {
   AppError,
   ExecEvent,
@@ -166,6 +166,28 @@ export function createSession(
     }
   }
 
+  /**
+   * Cartella dell'ultima sessione, all'avvio: se non c'è più o non è valida si resta nello
+   * stato vuoto, senza mostrare un errore che l'utente non ha causato.
+   */
+  async function restoreSource(path: PathRepr) {
+    try {
+      const info = await api.validateFolder(path)
+      if (phase.value === 'empty') setSource(info)
+    } catch {
+      // Cartella sparita, disco scollegato, permessi cambiati: si parte da zero.
+    }
+  }
+
+  /** Errore arrivato da un componente (es. la tabella): lo mostra senza cambiare fase. */
+  function reportError(e: unknown) {
+    const err = toAppError(e)
+    if (err.code === 'cancelled') return
+    error.value = err
+    returnPhase.value = viewPhase.value
+    phase.value = 'error'
+  }
+
   async function pickDest(title: string) {
     try {
       const info = await api.pickFolder(title)
@@ -304,6 +326,11 @@ export function createSession(
     }
   }
 
+  /** Chiude il messaggio sull'esito dell'ultimo undo. */
+  function dismissUndoResult() {
+    undoResult.value = null
+  }
+
   /** Dal riepilogo torna alla scelta delle opzioni sulla stessa cartella. */
   function newPreview() {
     resetResult()
@@ -322,6 +349,8 @@ export function createSession(
   }
 
   return {
+    /** I comandi usati dalla sessione: i componenti figli (tabella) usano gli stessi. */
+    api,
     // stato
     phase,
     viewPhase,
@@ -351,6 +380,8 @@ export function createSession(
     setSource,
     pickSource,
     dropSource,
+    restoreSource,
+    reportError,
     pickDest,
     resetDest,
     updateOptions,
@@ -362,6 +393,7 @@ export function createSession(
     undo,
     openFolder,
     newPreview,
+    dismissUndoResult,
     dismissError,
     init,
   }
@@ -369,10 +401,17 @@ export function createSession(
 
 export type Session = ReturnType<typeof createSession>
 
+/** Chiave per fornire una sessione diversa da quella condivisa (test). */
+export const SessionKey: InjectionKey<Session> = Symbol('session')
+
 let shared: Session | null = null
 
 /** La sessione condivisa dell'app (una sola finestra, una sola sessione). */
 export function useSession(): Session {
+  if (hasInjectionContext()) {
+    const provided = inject(SessionKey, null)
+    if (provided) return provided
+  }
   shared ??= createSession()
   return shared
 }

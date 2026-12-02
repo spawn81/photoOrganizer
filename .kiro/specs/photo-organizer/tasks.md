@@ -194,12 +194,12 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 8. Schermate
 
-- [ ] **8.1 Guscio e stato di sessione**
+- [x] **8.1 Guscio e stato di sessione** (fasi `empty|idle|scanning|ready|running|done|error`, layout a due zone con barra inferiore, finestra minima 960×600; `AppShell` con test d'integrazione dell'intero flusso con API finte. Durante la scrittura i test hanno scoperto che la tabella usava le API reali invece di quelle della sessione: corretto. **Non verificato:** aspetto reale nella finestra)
   - File: `app/app.vue`, `app/components/AppShell.vue`, `app/composables/useSession.ts`.
   - Criteri: fasi `empty | scanning | ready | running | done | error`; layout a due zone e barra inferiore (design 8.4); finestra minima 960×600; test Vitest delle transizioni di fase con `invoke` simulato.
   - Requisiti: N6.1, N3.3.
 
-- [ ] **8.2 Stato vuoto e selezione cartella**
+- [x] **8.2 Stato vuoto e selezione cartella** (`DropZone`, `FolderField`, `useDropTarget`, dialog nativo da Rust, rifiuto di rilasci non validi e errori di cartella vietata tradotti. **Non verificato (richiede la finestra reale):** il drag & drop nativo di Tauri, la comparsa del dialog di sistema e l'assenza di avvisi CSP in console)
   - File: `DropZone.vue`, `FolderField.vue`, `useDropTarget.ts`.
   - Criteri: dialog nativo e drop di una cartella; drop di file o più elementi rifiutato con messaggio; errore di cartella vietata mostrato nella lingua scelta.
   - Requisiti: R1.1–R1.3.
@@ -209,29 +209,29 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: filtri, estensioni modificabili, 4 strutture con percorso di esempio aggiornato dal vivo, modalità, sottocartelle, destinazione, politica conflitti; ogni modifica dopo l'anteprima la marca non aggiornata e disabilita "Organizza".
   - Requisiti: R3, R4.3, R5, R6.5.
 
-- [ ] **8.4 Tabella di anteprima virtualizzata**
+- [x] **8.4 Tabella di anteprima virtualizzata** (`usePlanTable` (pagine da 200, cache, risposte superate scartate, selezione, esclusioni) e `PreviewTable` (griglia ARIA, tastiera, colonne ridimensionabili, `DestTree` con il nuovo comando `plan_folders`); con 100.000 righe finte nel DOM restano meno di 100 nodi riga. **Non verificato:** trascinamento del mouse sulle maniglie (testato solo da tastiera), scorrimento e ancoraggio dell'intestazione in un browser reale, prestazioni con dati reali)
   - File: `PreviewTable.vue`, `StatusCell.vue`, `usePlanTable.ts`, `DestTree.vue`.
   - Criteri: `@tanstack/vue-virtual`, righe da 28 px; pagine da 200 righe con cache; ordinamento (`aria-sort`), filtro stato, colonne ridimensionabili da mouse e tastiera, selezione multipla, barra spaziatrice per escludere; stati con testo e forma; ruolo `grid` con `aria-rowcount`; con 100.000 righe sintetiche il numero di nodi DOM resta sotto 100 (test).
   - Requisiti: R6, N1.3, N5.1.
 
-- [ ] **8.5 Barra inferiore, avanzamento e annulla**
+- [x] **8.5 Barra inferiore, avanzamento e annulla** (`SessionBar` con testi per fase, conteggi, avviso di conflitti e di anteprima non aggiornata in testo, barra di progresso, "Ferma"/"Annulla"; regione `aria-live` limitata a 1 aggiornamento al secondo. **Non verificato:** resa con un lettore di schermo)
   - File: `SessionBar.vue`.
   - Criteri: conteggi live con numeri tabulari; "Anteprima" → "Organizza"; barra di avanzamento con "Annulla"; controlli disabilitati durante l'esecuzione; annunci `aria-live` a 1/s.
   - Requisiti: R8, N6.1.
 
-- [ ] **8.6 Riepilogo e undo**
+- [x] **8.6 Riepilogo e undo** (`SummaryPanel` con conteggi, tabella errori (max 500 righe, elenco copiato completo), apri cartella, undo con conferma; aggiunto `UndoNotice` perché dopo un riavvio l'undo era raggiungibile solo dal riepilogo (R9.2))
   - File: `SummaryPanel.vue`.
   - Criteri: conteggi, tabella errori con motivo tradotto, "Copia elenco errori", "Apri cartella", "Annulla operazione" con conferma; dopo l'undo il riepilogo si aggiorna; al riavvio l'undo dell'ultima operazione resta disponibile.
   - Requisiti: R9.3, R9.2, R10.
 
 ## 9. Impostazioni e ultima cartella
 
-- [ ] **9.1 Impostazioni persistenti**
+- [x] **9.1 Impostazioni persistenti** (`useSettings` + `SettingsDialog`: tema, lingue, opzioni, estensioni salvate con attesa di 300 ms e mai prima della lettura; cambiare la lingua dei nomi delle cartelle rende l'anteprima non aggiornata. **Non verificato:** persistenza reale su disco attraverso l'app)
   - File: `SettingsDialog.vue`, `useSettings.ts`.
   - Criteri: tema, lingua interfaccia, lingua nomi cartelle (con spiegazione), struttura, politica conflitti, modalità, fallback, estensioni salvati e ricaricati al riavvio; file corrotto → default senza blocco.
   - Requisiti: R12, R13.1, R13.3, R13.4.
 
-- [ ] **9.2 Ultima cartella**
+- [x] **9.2 Ultima cartella** (riaperta all'avvio se esiste ancora, altrimenti stato vuoto senza errori; salvata a ogni scelta)
   - Criteri: all'avvio la sorgente è proposta se esiste ancora, altrimenti stato vuoto.
   - Requisiti: R1.4.
 

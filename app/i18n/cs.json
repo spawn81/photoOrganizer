@@ -18,7 +18,8 @@
     "title": "Přetáhněte sem složku",
     "description": "Fotky a videa se roztřídí do složek podle data pořízení.",
     "rejectTitle": "Je potřeba jedna složka",
-    "rejectBody": "Přetáhněte složku, ne jednotlivé soubory ani více položek."
+    "rejectBody": "Přetáhněte složku, ne jednotlivé soubory ani více položek.",
+    "release": "Pusťte pro použití této složky"
   },
   "filters": {
     "title": "Filtry",
@@ -146,7 +147,13 @@
       "many": "{count} souboru ke zpracování",
       "other": "{count} souborů ke zpracování"
     },
-    "scanningTitle": "Příprava náhledu"
+    "scanningTitle": "Příprava náhledu",
+    "undoAvailable": {
+      "one": "Poslední operaci ({count} soubor) lze stále vrátit zpět.",
+      "few": "Poslední operaci ({count} soubory) lze stále vrátit zpět.",
+      "many": "Poslední operaci ({count} souboru) lze stále vrátit zpět.",
+      "other": "Poslední operaci ({count} souborů) lze stále vrátit zpět."
+    }
   },
   "summary": {
     "title": "Operace dokončena",
@@ -174,7 +181,10 @@
     },
     "undoPartial": "Některé soubory se nepodařilo obnovit.",
     "newPreview": "Nový náhled",
-    "manifestNotSaved": "Údaje pro vrácení této operace se nepodařilo uložit."
+    "manifestNotSaved": "Údaje pro vrácení této operace se nepodařilo uložit.",
+    "errorsTruncated": "…a dalších chyb: {count} (zkopírovaný seznam je úplný)",
+    "statsLabel": "Výsledek operace",
+    "errorsLabel": "Nezpracované soubory"
   },
   "settings": {
     "title": "Nastavení",

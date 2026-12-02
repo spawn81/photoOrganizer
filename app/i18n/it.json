@@ -18,7 +18,8 @@
     "title": "Trascina qui una cartella",
     "description": "Le foto e i video vengono ordinati in cartelle per data di scatto.",
     "rejectTitle": "Serve una sola cartella",
-    "rejectBody": "Trascina una cartella, non singoli file o più elementi."
+    "rejectBody": "Trascina una cartella, non singoli file o più elementi.",
+    "release": "Rilascia per usare questa cartella"
   },
   "filters": {
     "title": "Filtri",
@@ -138,7 +139,11 @@
       "one": "{count} file da elaborare",
       "other": "{count} file da elaborare"
     },
-    "scanningTitle": "Preparazione dell’anteprima"
+    "scanningTitle": "Preparazione dell’anteprima",
+    "undoAvailable": {
+      "one": "L’ultima operazione ({count} file) si può ancora annullare.",
+      "other": "L’ultima operazione ({count} file) si può ancora annullare."
+    }
   },
   "summary": {
     "title": "Operazione completata",
@@ -164,7 +169,10 @@
     },
     "undoPartial": "Alcuni file non si sono potuti ripristinare.",
     "newPreview": "Nuova anteprima",
-    "manifestNotSaved": "Non è stato possibile salvare i dati per annullare questa operazione."
+    "manifestNotSaved": "Non è stato possibile salvare i dati per annullare questa operazione.",
+    "errorsTruncated": "…e altri {count} errori (l’elenco copiato è completo)",
+    "statsLabel": "Esito dell’operazione",
+    "errorsLabel": "File non elaborati"
   },
   "settings": {
     "title": "Impostazioni",
