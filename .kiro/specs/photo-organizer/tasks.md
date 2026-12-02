@@ -117,7 +117,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 5. `photo_core`: esecuzione, manifest, undo
 
-- [ ] **5.1 Operazioni sicure sul file system**
+- [x] **5.1 Operazioni sicure sul file system** (nota: la copia tra volumi veri non è provata, solo simulata con `force_copy_fallback`; su Windows i casi "file in uso" e percorsi lunghi restano da verificare in CI e a mano)
   - File: `photo_core/src/fsops.rs`.
   - Criteri: `move_no_overwrite` con `hard_link` + `remove_file`; fallback copia temporanea + `create_new` + `sync_all` + verifica BLAKE3 + rinomina senza sostituzione + ripristino `mtime`; fallback forzabile nei test per simulare un altro volume; destinazione esistente → errore, mai sovrascrittura.
   - Requisiti: R7.3, R7.5, R11.4, R11.7.
