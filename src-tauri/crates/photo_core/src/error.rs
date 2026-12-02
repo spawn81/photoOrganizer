@@ -25,6 +25,12 @@ pub enum Error {
     ManifestInvalid(String),
     #[error("nessuna operazione da annullare")]
     NothingToUndo,
+    #[error("il file da ripristinare non c'è più")]
+    UndoMissing,
+    #[error("il file è stato modificato dopo l'operazione")]
+    UndoModified,
+    #[error("la posizione originale è occupata")]
+    UndoSourceOccupied,
     #[error("operazione annullata")]
     Cancelled,
     #[error("errore di I/O: {0}")]
@@ -53,6 +59,9 @@ impl Error {
             Error::ManifestVersion(_) => "manifest_version",
             Error::ManifestInvalid(_) => "manifest_invalid",
             Error::NothingToUndo => "nothing_to_undo",
+            Error::UndoMissing => "undo_missing",
+            Error::UndoModified => "undo_modified",
+            Error::UndoSourceOccupied => "undo_source_occupied",
             Error::Cancelled => "cancelled",
             Error::Io(_) => "io",
         }

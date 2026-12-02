@@ -132,7 +132,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: scrittura atomica nella cartella dati; scritto sempre (anche con annullamento ed errori); `schema_version = 1`; conserva gli ultimi 10; lettura rifiuta versione sconosciuta con `ManifestVersion`.
   - Requisiti: R9.1, R9.2, R9.7, R9.8.
 
-- [ ] **5.4 Undo**
+- [x] **5.4 Undo** (nota: i file di servizio `.DS_Store`, `Thumbs.db`, `desktop.ini` nelle cartelle create dall'app non impediscono di rimuoverle)
   - File: `photo_core/src/undo.rs`.
   - Criteri: ripristina spostamenti e rimuove copie; salta e segnala file modificati (dimensione o `mtime`); non sovrascrive se l'origine è occupata; rimuove solo le cartelle create e vuote; secondo `undo_last` sullo stesso manifest non fa nulla.
   - Requisiti: R9.3–R9.6.

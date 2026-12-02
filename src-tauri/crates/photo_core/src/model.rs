@@ -357,6 +357,22 @@ pub struct ExecutionReport {
     pub cancelled: bool,
 }
 
+/// Esito di un undo. `errors` elenca i file che non si sono potuti ripristinare.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
+pub struct UndoReport {
+    pub op_id: String,
+    /// File spostati tornati al posto originale.
+    pub restored: u32,
+    /// Copie rimosse.
+    pub removed_copies: u32,
+    /// File già al posto originale (undo ripreso dopo un'interruzione).
+    pub already_restored: u32,
+    /// Cartelle create dall'operazione e rimosse perché vuote.
+    pub removed_dirs: u32,
+    pub errors: Vec<ItemError>,
+    pub cancelled: bool,
+}
+
 // ---------------------------------------------------------------- manifest
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
