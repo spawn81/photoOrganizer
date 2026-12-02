@@ -276,6 +276,50 @@ pub struct Plan {
     pub counts: PlanCounts,
 }
 
+/// Colonna di ordinamento della tabella di anteprima.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type, Default)]
+pub enum SortKey {
+    #[default]
+    Name,
+    Date,
+    /// Fonte della data (EXIF, nome, modifica).
+    DateSource,
+    Dest,
+    Status,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type, Default)]
+pub enum SortDir {
+    #[default]
+    Asc,
+    Desc,
+}
+
+/// Richiesta di una finestra di righe: ordinamento, filtro per stato e ricerca di testo.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Default)]
+pub struct PlanQuery {
+    pub sort: SortKey,
+    pub dir: SortDir,
+    pub status: Option<PlanStatus>,
+    /// Sottostringa cercata nel nome e nella destinazione (senza distinzione di maiuscole).
+    pub text: Option<String>,
+}
+
+/// Finestra di righe e numero totale delle righe che soddisfano la richiesta.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+pub struct PlanPage {
+    pub items: Vec<PlanItem>,
+    pub total: u32,
+}
+
+/// A quali righe si applica un'esclusione.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+pub enum ExcludeTarget {
+    Ids(Vec<u32>),
+    /// Tutte le righe che soddisfano la richiesta (es. "tutti i duplicati").
+    Matching(PlanQuery),
+}
+
 // -------------------------------------------------------------- esecuzione
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]

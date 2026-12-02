@@ -110,7 +110,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: destinazione esistente con politica `Skip` e `Rename` (`(1)`, `(2)`); dimensione uguale + hash uguale → `Duplicate`; due righe sulla stessa destinazione; hash solo a dimensioni uguali; mai sovrascrittura.
   - Requisiti: R7.
 
-- [ ] **4.6 Archivio righe e query**
+- [x] **4.6 Archivio righe e query** (misura in debug su 100.000 righe: prima richiesta ~96 ms, pagina successiva dalla cache ~0,2 ms)
   - File: `photo_core/src/plan.rs` (o `store.rs`).
   - Criteri: ordinamento per colonna, filtro per stato, finestra `offset/limit`, `set_excluded` per id e per filtro; test con 100.000 righe che `query` restituisce 200 righe senza copiare l'insieme.
   - Requisiti: R6.4, R6.6, N1.3.

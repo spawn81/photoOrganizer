@@ -99,6 +99,7 @@ pub fn resolve(plan: &mut PlanData, cancel: &CancelToken) -> Result<()> {
             },
         }
     }
+    plan.view = None;
     Ok(())
 }
 

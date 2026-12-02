@@ -30,6 +30,11 @@ export type DetectedDate = {
 	source: DateSource,
 };
 
+/**  A quali righe si applica un'esclusione. */
+export type ExcludeTarget = ({ Ids: number[] }) & { Matching?: never } | 
+/**  Tutte le righe che soddisfano la richiesta (es. "tutti i duplicati"). */
+({ Matching: PlanQuery }) & { Ids?: never };
+
 export type ExecutionReport = {
 	op_id: string,
 	moved: number,
@@ -154,7 +159,29 @@ export type PlanOptions = {
 	folder_lang: FolderLang,
 };
 
+/**  Finestra di righe e numero totale delle righe che soddisfano la richiesta. */
+export type PlanPage = {
+	items: PlanItem[],
+	total: number,
+};
+
+/**  Richiesta di una finestra di righe: ordinamento, filtro per stato e ricerca di testo. */
+export type PlanQuery = {
+	sort: SortKey,
+	dir: SortDir,
+	status: PlanStatus | null,
+	/**  Sottostringa cercata nel nome e nella destinazione (senza distinzione di maiuscole). */
+	text: string | null,
+};
+
 export type PlanStatus = "Ok" | "Conflict" | "Duplicate" | "NoDate" | "Ignored" | "AlreadyInPlace";
+
+export type SortDir = "Asc" | "Desc";
+
+/**  Colonna di ordinamento della tabella di anteprima. */
+export type SortKey = "Name" | "Date" | 
+/**  Fonte della data (EXIF, nome, modifica). */
+"DateSource" | "Dest" | "Status";
 
 export type UndoManifest = {
 	schema_version: number,

@@ -18,6 +18,9 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
         .typ::<Plan>()
         .typ::<ExecutionReport>()
         .typ::<UndoManifest>()
+        .typ::<PlanQuery>()
+        .typ::<PlanPage>()
+        .typ::<ExcludeTarget>()
 }
 
 pub fn run() {

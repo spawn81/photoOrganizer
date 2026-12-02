@@ -60,6 +60,8 @@ pub struct PlanData {
     pub dest: PathBuf,
     pub options: PlanOptions,
     pub rows: Vec<PlanRow>,
+    /// Ordine delle righe per l'ultima richiesta (vedi `view.rs`).
+    pub(crate) view: Option<(crate::model::PlanQuery, Vec<u32>)>,
 }
 
 impl PlanData {
@@ -143,6 +145,7 @@ pub fn build_rows(
         dest: dest.to_path_buf(),
         options: options.clone(),
         rows: rows.into_iter().flatten().collect(),
+        view: None,
     })
 }
 
