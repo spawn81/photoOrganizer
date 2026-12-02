@@ -176,12 +176,12 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: `@theme` con palette azzerata e token di design 8.2; temi chiaro e scuro separati su `data-theme`; "sistema" segue `prefers-color-scheme`; `prefers-reduced-motion` azzera le transizioni; font di sistema, numeri tabulari; script che calcola i contrasti dei token e fallisce sotto 4,5:1 per il testo (WCAG AA).
   - Requisiti: N5.2, N5.3, N6.2, R12.1.
 
-- [x] **7.2 Componenti base** (BaseButton, BaseField, BaseSelect, BaseCheckbox, BaseRadioGroup, ProgressBar, ErrorBanner, ConfirmDialog su elementi nativi: tastiera, focus e `<dialog>` modale senza codice aggiuntivo; 31 test di rendering, associazione etichette, aria e Esc. Un test ha trovato `autofocus="false"` scritto come testo e l'ho corretto. **Non verificato:** focus ring e hover a vista, riportare il focus al chiamante dopo la chiusura del dialog in un browser reale)
+- [x] **7.2 Componenti base** (BaseButton, BaseField, BaseSelect, BaseCheckbox, BaseRadioGroup, ProgressBar, ErrorBanner, ConfirmDialog su elementi nativi: tastiera, focus e `<dialog>` modale senza codice aggiuntivo; 30 test di rendering, associazione etichette, aria e Esc. Un test ha trovato `autofocus="false"` scritto come testo e l'ho corretto. **Non verificato:** focus ring e hover a vista, riportare il focus al chiamante dopo la chiusura del dialog in un browser reale)
   - File: `app/components/Base{Button,Field,Select,Checkbox,Radio}.vue`, `ConfirmDialog.vue`, `ErrorBanner.vue`, `ProgressBar.vue`.
   - Criteri: stati hover, focus visibile (2 px), disabilitato, errore, in entrambi i temi; navigazione da tastiera; dialog chiuso con Esc e focus restituito al chiamante; transizioni ≤150 ms; test Vitest di rendering e tastiera.
   - Requisiti: N5.1, N6.
 
-- [ ] **7.3 Localizzazione italiano e ceco**
+- [x] **7.3 Localizzazione italiano e ceco** (esito: `useT()` con plurali CLDR (ceco: one/few/many/other), numeri e date per lingua, ripiego sull'italiano con avviso, mai una chiave grezza; `LanguageSelect` con radio nativi; 28 test, tra cui: stesse chiavi, stessi segnaposto e tutte le forme plurali in `it.json` e `cs.json`, ogni `t('chiave')` del codice esiste, ogni codice di errore Rust e ogni stato del piano ha un testo, i nomi dei mesi della UI coincidono con quelli delle cartelle in Rust. **Da fare:** revisione delle traduzioni ceche da parte di un madrelingua; l'avviso di chiave mancante va solo alla console, non al log su file)
   - File: `app/composables/useT.ts`, `app/i18n/{it,cs}.json`, `app/components/LanguageSelect.vue`.
   - Criteri:
     - `useT()` con interpolazione e plurali (`one/few/many/other`) tramite `Intl.PluralRules`; test per ceco con 1, 2, 5, 1,5 e 0.

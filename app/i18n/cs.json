@@ -1,0 +1,214 @@
+{
+  "app": {
+    "title": "Organizér fotek"
+  },
+  "folder": {
+    "title": "Složka",
+    "choose": "Vybrat složku…",
+    "change": "Změnit",
+    "none": "Žádná složka",
+    "dialogSource": "Vyberte složku s fotkami",
+    "dialogDest": "Vyberte cílovou složku",
+    "destTitle": "Cíl",
+    "destSame": "Stejná jako zdroj",
+    "destChoose": "Vybrat cíl…",
+    "destReset": "Použít zdrojovou složku"
+  },
+  "drop": {
+    "title": "Přetáhněte sem složku",
+    "description": "Fotky a videa se roztřídí do složek podle data pořízení.",
+    "rejectTitle": "Je potřeba jedna složka",
+    "rejectBody": "Přetáhněte složku, ne jednotlivé soubory ani více položek."
+  },
+  "filters": {
+    "title": "Filtry",
+    "year": "Rok",
+    "yearPlaceholder": "Všechny",
+    "yearInvalid": "Zadejte čtyřmístný rok",
+    "month": "Měsíc",
+    "allMonths": "Všechny",
+    "kind": "Typ souborů",
+    "kindAll": "Vše",
+    "kindImages": "Obrázky",
+    "kindVideos": "Videa",
+    "imageExts": "Přípony obrázků",
+    "videoExts": "Přípony videí",
+    "extsHint": "Oddělené čárkou, bez tečky"
+  },
+  "month": {
+    "1": "leden",
+    "2": "únor",
+    "3": "březen",
+    "4": "duben",
+    "5": "květen",
+    "6": "červen",
+    "7": "červenec",
+    "8": "srpen",
+    "9": "září",
+    "10": "říjen",
+    "11": "listopad",
+    "12": "prosinec"
+  },
+  "layout": {
+    "title": "Struktura složek",
+    "yearMonth": "Rok/Měsíc",
+    "yearMonthNamed": "Rok/Měsíc a název",
+    "yearYm": "Rok/Rok-Měsíc",
+    "yearYmd": "Rok/Rok-Měsíc-Den",
+    "example": "Příklad: {path}"
+  },
+  "mode": {
+    "title": "Režim",
+    "move": "Přesunout",
+    "moveDesc": "Soubory opustí zdrojovou složku",
+    "copy": "Kopírovat",
+    "copyDesc": "Originály zůstanou na místě",
+    "recursive": "Zahrnout podsložky",
+    "mtime": "Použít datum změny, když nic jiného není",
+    "mtimeDesc": "Pro soubory bez EXIF a bez data v názvu"
+  },
+  "conflict": {
+    "title": "Pokud soubor už existuje",
+    "rename": "Přejmenovat na (1), (2)…",
+    "skip": "Přeskočit",
+    "note": "Identický soubor se vždy přeskočí jako duplikát."
+  },
+  "table": {
+    "label": "Náhled souborů",
+    "file": "Soubor",
+    "date": "Datum",
+    "source": "Zdroj data",
+    "dest": "Cíl",
+    "status": "Stav",
+    "included": "Zahrnout do operace",
+    "search": "Hledat",
+    "statusFilter": "Filtrovat podle stavu",
+    "allStatuses": "Všechny stavy",
+    "empty": "Žádný soubor nevyhovuje.",
+    "excludeSelected": "Vyloučit vybrané",
+    "includeSelected": "Zahrnout vybrané",
+    "noDate": "—",
+    "rowCount": {
+      "one": "{count} řádek",
+      "few": "{count} řádky",
+      "many": "{count} řádku",
+      "other": "{count} řádků"
+    },
+    "resizeColumn": "Změnit šířku sloupce {name}"
+  },
+  "status": {
+    "ok": "V pořádku",
+    "conflict": "Konflikt",
+    "duplicate": "Duplikát",
+    "noDate": "Bez data",
+    "ignored": "Ignorováno",
+    "alreadyInPlace": "Už na místě"
+  },
+  "source": {
+    "exif": "EXIF",
+    "videoMeta": "Metadata videa",
+    "fileName": "Název souboru",
+    "modified": "Datum změny"
+  },
+  "session": {
+    "preview": "Náhled",
+    "organize": "Uspořádat",
+    "cancel": "Zrušit",
+    "stop": "Zastavit",
+    "scanning": "Prohledávání… nalezeno souborů: {count}",
+    "planning": "Čtení dat… {done} z {total}",
+    "resolving": "Kontrola konfliktů…",
+    "stale": "Náhled není aktuální: vytvořte ho znovu.",
+    "idle": "Začněte výběrem složky.",
+    "runningMove": "Přesun {done} z {total}",
+    "runningCopy": "Kopírování {done} z {total}",
+    "progressLabel": "Průběh",
+    "conflictsNote": {
+      "one": "{count} konflikt: bude přejmenován na (1).",
+      "few": "{count} konflikty: budou přejmenovány na (1), (2)…",
+      "many": "{count} konfliktu: budou přejmenovány na (1), (2)…",
+      "other": "{count} konfliktů: budou přejmenovány na (1), (2)…"
+    },
+    "files": {
+      "one": "{count} soubor",
+      "few": "{count} soubory",
+      "many": "{count} souboru",
+      "other": "{count} souborů"
+    },
+    "counts": "{ok} v pořádku · {conflict} konfliktů · {duplicate} duplikátů · {noDate} bez data",
+    "excluded": "vyloučeno: {count}",
+    "undoUnavailable": "Není co vracet."
+  },
+  "summary": {
+    "title": "Operace dokončena",
+    "titleCancelled": "Operace přerušena",
+    "moved": "Přesunuto",
+    "copied": "Zkopírováno",
+    "skipped": "Přeskočeno",
+    "duplicates": "Duplikáty",
+    "errors": "Chyby",
+    "errorFile": "Soubor",
+    "errorReason": "Důvod",
+    "copyErrors": "Kopírovat seznam chyb",
+    "copiedToClipboard": "Seznam zkopírován do schránky",
+    "openFolder": "Otevřít složku",
+    "undo": "Vrátit operaci zpět",
+    "undoConfirmTitle": "Vrátit operaci zpět?",
+    "undoConfirmBody": "Přesunuté soubory se vrátí na původní místo a kopie se odstraní.",
+    "undoConfirm": "Vrátit zpět",
+    "undoBack": "Zpět",
+    "undoDone": {
+      "one": "Operace vrácena: obnoven {count} soubor.",
+      "few": "Operace vrácena: obnoveny {count} soubory.",
+      "many": "Operace vrácena: obnoveno {count} souboru.",
+      "other": "Operace vrácena: obnoveno {count} souborů."
+    },
+    "undoPartial": "Některé soubory se nepodařilo obnovit.",
+    "newPreview": "Nový náhled",
+    "manifestNotSaved": "Údaje pro vrácení této operace se nepodařilo uložit."
+  },
+  "settings": {
+    "title": "Nastavení",
+    "open": "Nastavení",
+    "close": "Zavřít",
+    "theme": "Vzhled",
+    "themeLight": "Světlý",
+    "themeDark": "Tmavý",
+    "themeSystem": "Podle systému",
+    "uiLanguage": "Jazyk rozhraní",
+    "folderLanguage": "Jazyk názvů složek",
+    "folderLanguageHint": "Použije se pro názvy jako „03 - březen“."
+  },
+  "language": {
+    "it": "Italiano",
+    "cs": "Čeština"
+  },
+  "error": {
+    "unknown": "Došlo k neočekávané chybě.",
+    "retry": "Zkusit znovu",
+    "busy": "Právě probíhá jiná operace.",
+    "plan_not_found": "Náhled už není platný. Vytvořte nový.",
+    "not_a_directory": "Tato cesta není složka.",
+    "forbidden_folder": "Tuto složku nelze použít: je systémová nebo je kořenem disku.",
+    "permission_denied": "Přístup byl odepřen.",
+    "in_use": "Soubor používá jiný program.",
+    "destination_changed": "Cíl se po vytvoření náhledu změnil.",
+    "verify_failed": "Kopie neodpovídá originálu: původní soubor zůstal na svém místě.",
+    "manifest_version": "Údaje pro vrácení operace jsou v nerozpoznané verzi.",
+    "manifest_invalid": "Údaje pro vrácení operace nelze přečíst.",
+    "nothing_to_undo": "Není žádná operace, kterou by šlo vrátit.",
+    "cancelled": "Operace byla zrušena.",
+    "undo_missing": "Soubor k obnovení už neexistuje.",
+    "undo_modified": "Soubor byl po operaci změněn a nebyl dotčen.",
+    "undo_source_occupied": "Původní umístění je obsazené jiným souborem.",
+    "io": "Chyba čtení nebo zápisu.",
+    "internal": "Vnitřní chyba aplikace.",
+    "open_failed": "Složku se nepodařilo otevřít."
+  },
+  "a11y": {
+    "scanDone": "Prohledávání dokončeno.",
+    "previewReady": "Náhled je připraven.",
+    "operationDone": "Operace dokončena.",
+    "operationCancelled": "Operace přerušena."
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "app": {
+    "title": "Organizzatore Foto"
+  },
+  "folder": {
+    "title": "Cartella",
+    "choose": "Scegli cartella…",
+    "change": "Cambia",
+    "none": "Nessuna cartella",
+    "dialogSource": "Scegli la cartella delle foto",
+    "dialogDest": "Scegli la cartella di destinazione",
+    "destTitle": "Destinazione",
+    "destSame": "Come la sorgente",
+    "destChoose": "Scegli destinazione…",
+    "destReset": "Usa la sorgente"
+  },
+  "drop": {
+    "title": "Trascina qui una cartella",
+    "description": "Le foto e i video vengono ordinati in cartelle per data di scatto.",
+    "rejectTitle": "Serve una sola cartella",
+    "rejectBody": "Trascina una cartella, non singoli file o più elementi."
+  },
+  "filters": {
+    "title": "Filtri",
+    "year": "Anno",
+    "yearPlaceholder": "Tutti",
+    "yearInvalid": "Inserisci un anno di 4 cifre",
+    "month": "Mese",
+    "allMonths": "Tutti",
+    "kind": "Tipo di file",
+    "kindAll": "Tutto",
+    "kindImages": "Immagini",
+    "kindVideos": "Video",
+    "imageExts": "Estensioni immagini",
+    "videoExts": "Estensioni video",
+    "extsHint": "Separate da virgola, senza punto"
+  },
+  "month": {
+    "1": "gennaio",
+    "2": "febbraio",
+    "3": "marzo",
+    "4": "aprile",
+    "5": "maggio",
+    "6": "giugno",
+    "7": "luglio",
+    "8": "agosto",
+    "9": "settembre",
+    "10": "ottobre",
+    "11": "novembre",
+    "12": "dicembre"
+  },
+  "layout": {
+    "title": "Struttura delle cartelle",
+    "yearMonth": "Anno/Mese",
+    "yearMonthNamed": "Anno/Mese e nome",
+    "yearYm": "Anno/Anno-Mese",
+    "yearYmd": "Anno/Anno-Mese-Giorno",
+    "example": "Esempio: {path}"
+  },
+  "mode": {
+    "title": "Modalità",
+    "move": "Sposta",
+    "moveDesc": "I file lasciano la cartella di origine",
+    "copy": "Copia",
+    "copyDesc": "Gli originali restano dove sono",
+    "recursive": "Includi sottocartelle",
+    "mtime": "Usa la data di modifica se manca altro",
+    "mtimeDesc": "Per i file senza EXIF né data nel nome"
+  },
+  "conflict": {
+    "title": "Se il file esiste già",
+    "rename": "Rinomina con (1), (2)…",
+    "skip": "Salta",
+    "note": "Un file identico viene sempre saltato come duplicato."
+  },
+  "table": {
+    "label": "Anteprima dei file",
+    "file": "File",
+    "date": "Data",
+    "source": "Fonte data",
+    "dest": "Destinazione",
+    "status": "Stato",
+    "included": "Includi nell’operazione",
+    "search": "Cerca",
+    "statusFilter": "Filtra per stato",
+    "allStatuses": "Tutti gli stati",
+    "empty": "Nessun file corrisponde.",
+    "excludeSelected": "Escludi selezionati",
+    "includeSelected": "Includi selezionati",
+    "noDate": "—",
+    "rowCount": {
+      "one": "{count} riga",
+      "other": "{count} righe"
+    },
+    "resizeColumn": "Ridimensiona la colonna {name}"
+  },
+  "status": {
+    "ok": "Ok",
+    "conflict": "Conflitto",
+    "duplicate": "Duplicato",
+    "noDate": "Senza data",
+    "ignored": "Ignorato",
+    "alreadyInPlace": "Già a posto"
+  },
+  "source": {
+    "exif": "EXIF",
+    "videoMeta": "Metadati video",
+    "fileName": "Nome file",
+    "modified": "Data di modifica"
+  },
+  "session": {
+    "preview": "Anteprima",
+    "organize": "Organizza",
+    "cancel": "Annulla",
+    "stop": "Ferma",
+    "scanning": "Scansione… {count} file trovati",
+    "planning": "Lettura delle date… {done} di {total}",
+    "resolving": "Controllo dei conflitti…",
+    "stale": "L’anteprima non è aggiornata: rigenerala.",
+    "idle": "Scegli una cartella per iniziare.",
+    "runningMove": "Spostamento {done} di {total}",
+    "runningCopy": "Copia {done} di {total}",
+    "progressLabel": "Avanzamento",
+    "conflictsNote": {
+      "one": "{count} conflitto: verrà rinominato con (1).",
+      "other": "{count} conflitti: verranno rinominati con (1), (2)…"
+    },
+    "files": {
+      "one": "{count} file",
+      "other": "{count} file"
+    },
+    "counts": "{ok} ok · {conflict} conflitti · {duplicate} duplicati · {noDate} senza data",
+    "excluded": "{count} esclusi",
+    "undoUnavailable": "Nulla da annullare."
+  },
+  "summary": {
+    "title": "Operazione completata",
+    "titleCancelled": "Operazione interrotta",
+    "moved": "Spostati",
+    "copied": "Copiati",
+    "skipped": "Saltati",
+    "duplicates": "Duplicati",
+    "errors": "Errori",
+    "errorFile": "File",
+    "errorReason": "Motivo",
+    "copyErrors": "Copia elenco errori",
+    "copiedToClipboard": "Elenco copiato negli appunti",
+    "openFolder": "Apri cartella",
+    "undo": "Annulla operazione",
+    "undoConfirmTitle": "Annullare l’operazione?",
+    "undoConfirmBody": "I file spostati tornano dove erano e le copie vengono rimosse.",
+    "undoConfirm": "Annulla operazione",
+    "undoBack": "Indietro",
+    "undoDone": {
+      "one": "Operazione annullata: {count} file ripristinato.",
+      "other": "Operazione annullata: {count} file ripristinati."
+    },
+    "undoPartial": "Alcuni file non si sono potuti ripristinare.",
+    "newPreview": "Nuova anteprima",
+    "manifestNotSaved": "Non è stato possibile salvare i dati per annullare questa operazione."
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "open": "Impostazioni",
+    "close": "Chiudi",
+    "theme": "Tema",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "themeSystem": "Sistema",
+    "uiLanguage": "Lingua dell’interfaccia",
+    "folderLanguage": "Lingua dei nomi delle cartelle",
+    "folderLanguageHint": "Usata per nomi come “03 - marzo”."
+  },
+  "language": {
+    "it": "Italiano",
+    "cs": "Čeština"
+  },
+  "error": {
+    "unknown": "Si è verificato un errore imprevisto.",
+    "retry": "Riprova",
+    "busy": "Un’altra operazione è già in corso.",
+    "plan_not_found": "L’anteprima non è più valida. Creane una nuova.",
+    "not_a_directory": "Questo percorso non è una cartella.",
+    "forbidden_folder": "Questa cartella non può essere usata: è una cartella di sistema o una radice del disco.",
+    "permission_denied": "Permesso negato.",
+    "in_use": "Il file è in uso da un altro programma.",
+    "destination_changed": "La destinazione è cambiata dopo l’anteprima.",
+    "verify_failed": "La copia non corrisponde all’originale: il file originale è stato lasciato dov’era.",
+    "manifest_version": "I dati per annullare l’operazione sono di una versione non riconosciuta.",
+    "manifest_invalid": "I dati per annullare l’operazione non sono leggibili.",
+    "nothing_to_undo": "Non c’è nessuna operazione da annullare.",
+    "cancelled": "Operazione annullata.",
+    "undo_missing": "Il file da ripristinare non c’è più.",
+    "undo_modified": "Il file è stato modificato dopo l’operazione e non è stato toccato.",
+    "undo_source_occupied": "La posizione originale è occupata da un altro file.",
+    "io": "Errore di lettura o scrittura.",
+    "internal": "Errore interno dell’applicazione.",
+    "open_failed": "Impossibile aprire la cartella."
+  },
+  "a11y": {
+    "scanDone": "Scansione completata.",
+    "previewReady": "Anteprima pronta.",
+    "operationDone": "Operazione completata.",
+    "operationCancelled": "Operazione interrotta."
+  }
+}
