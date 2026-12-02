@@ -65,6 +65,16 @@ pub struct PlanData {
 }
 
 impl PlanData {
+    pub fn new(source: PathBuf, dest: PathBuf, options: PlanOptions, rows: Vec<PlanRow>) -> Self {
+        PlanData {
+            source,
+            dest,
+            options,
+            rows,
+            view: None,
+        }
+    }
+
     pub fn counts(&self) -> PlanCounts {
         let mut c = PlanCounts {
             total: self.rows.len() as u32,

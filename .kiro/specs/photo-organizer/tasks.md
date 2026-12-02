@@ -149,12 +149,12 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 6. Comandi Tauri, eventi, sicurezza
 
-- [ ] **6.1 Stato e comandi**
+- [x] **6.1 Stato e comandi** (13 comandi registrati e presenti in `bindings.ts`. Test sullo stato: una sola operazione alla volta, guardia che si libera anche dopo un panico, piani con id crescenti. **Non verificato:** i comandi attraverso l'IPC reale con la UI, che si proverà con le schermate)
   - File: `src-tauri/src/{commands,state,events}.rs`, `lib.rs`.
   - Criteri: tutti i comandi di design 4 registrati e presenti in `bindings.ts`; `AppError{code, params}` senza testo; `PlanStore` condiviso con `Mutex`; un'operazione alla volta (secondo avvio → errore `busy`); `pick_folder` usa il dialog da Rust.
   - Requisiti: N3, R1.1, R8.1.
 
-- [ ] **6.2 Canali di avanzamento**
+- [x] **6.2 Canali di avanzamento** (`Channel<PlanEvent>` e `Channel<ExecEvent>` tipizzati nei binding; il limite di 20 aggiornamenti al secondo è `Throttled` del dominio, testato con un sink simulato; `cancel_operation` usa il token dell'unica operazione in corso, condiviso da scansione, piano, esecuzione e undo)
   - File: `src-tauri/src/events.rs`.
   - Criteri: `Channel<ScanEvent|PlanEvent|ExecEvent>` tipizzati; throttle a 20/s verificato con test su un `ProgressSink` simulato; `cancel_operation` ferma scansione, piano ed esecuzione.
   - Requisiti: R8.2, R8.3, N1.2.
