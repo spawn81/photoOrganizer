@@ -13,7 +13,12 @@
   "scripts": {
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest"
   },
   "dependencies": {
     "@tauri-apps/api": "2.13.0",
@@ -24,10 +29,13 @@
     "@nuxt/eslint": "1.17.0",
     "@tailwindcss/vite": "4.3.5",
     "@tauri-apps/cli": "2.13.0",
+    "@vue/test-utils": "2.6.0",
     "eslint": "10.16.0",
+    "happy-dom": "21.0.4",
     "prettier": "3.10.1",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
+    "vitest": "5.1.2",
     "vue-tsc": "3.3.14"
   }
 }

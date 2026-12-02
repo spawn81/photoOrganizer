@@ -37,7 +37,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
     - `tauri.conf.json` accetta `"version": "../package.json"`.
   - Requisiti: N3.2.
 
-- [ ] **1.4 Lint, format e test del frontend vuoti**
+- [x] **1.4 Lint, format e test del frontend vuoti**
   - File: `eslint.config.mjs`, `.prettierrc`, `.prettierignore`, `vitest.config.ts`, script `lint`, `format`, `format:check`, `test` in `package.json`.
   - Criteri: `pnpm lint`, `pnpm format:check`, `pnpm test --run` passano su progetto vuoto con un test di esempio.
   - Requisiti: N4.4.

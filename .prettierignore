@@ -1,0 +1,8 @@
+node_modules
+.nuxt
+.output
+dist
+src-tauri
+pnpm-lock.yaml
+app/bindings.ts
+.kiro
