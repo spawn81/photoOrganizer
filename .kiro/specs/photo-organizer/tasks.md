@@ -164,7 +164,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: nessun plugin `fs`, `shell`, `store`; nessun permesso `dialog`/`opener` per il frontend; `core:default` più i soli permessi dei comandi; CSP di design 5 senza risorse remote; il drag & drop funziona con il minimo permesso (esito scritto nel design); nessun avviso CSP nella console durante l'uso.
   - Requisiti: N2.
 
-- [ ] **6.4 Log**
+- [x] **6.4 Log** (rotazione giornaliera, ultimi 7 file; le funzioni `log_*` accettano solo conteggi e codici, un test verifica che nomi e percorsi non finiscano nel log; livello da `PHOTO_ORGANIZER_LOG`)
   - File: `src-tauri/src/logging.rs`.
   - Criteri: log giornaliero in `<app_data>/logs`, ultimi 7 file; nessun nome file a livello `info`.
   - Requisiti: N3.4.

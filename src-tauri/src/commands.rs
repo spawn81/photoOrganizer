@@ -9,6 +9,7 @@
 
 use crate::error::AppError;
 use crate::events::{ChannelSink, ExecEvent, PlanEvent};
+use crate::logging;
 use crate::state::{AppState, OpKind, ScanKey};
 use photo_core::conflict::resolve;
 use photo_core::exec::{ExecOptions, Throttled};
@@ -211,6 +212,7 @@ pub async fn build_plan(
             options: options.clone(),
             counts: counts.clone(),
         };
+        logging::log_plan(&counts);
         let id = state.set_plan(data);
         let _ = on_event.send(PlanEvent::Done { counts });
         Ok(Plan { id, ..plan })
@@ -275,6 +277,10 @@ pub async fn execute_plan(
     })
     .await??;
     state.clear_plan();
+    logging::log_exec(&result.outcome.report);
+    if let Some(e) = &result.save_error {
+        tracing::error!(codice = e.code(), "manifest non salvato");
+    }
     Ok(ExecResult {
         undoable: result.manifest_path.is_some(),
         manifest_error: result.save_error.map(|e| e.code().to_string()),
@@ -299,12 +305,14 @@ pub async fn undo_last(
     let state = state.inner().clone();
     let guard = state.begin(OpKind::Undo)?;
     let store = store(&state);
-    tauri::async_runtime::spawn_blocking(move || {
+    let report = tauri::async_runtime::spawn_blocking(move || {
         let mut sink = Throttled::per_second_20(ChannelSink(on_event));
         photo_core::undo::undo_last(&store, &guard.token, &mut sink, &FsOptions::default())
             .map_err(AppError::from)
     })
-    .await?
+    .await??;
+    logging::log_undo(&report);
+    Ok(report)
 }
 
 /// Riepilogo dell'operazione che si può ancora annullare, se c'è (anche dopo un riavvio).
