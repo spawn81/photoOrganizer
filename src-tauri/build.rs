@@ -7,6 +7,7 @@ const COMMANDS: &[&str] = &[
     "scan_folder",
     "build_plan",
     "query_plan",
+    "plan_folders",
     "set_excluded",
     "execute_plan",
     "cancel_operation",

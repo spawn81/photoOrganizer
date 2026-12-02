@@ -5,7 +5,8 @@
 //! lo scorrimento non riordina 100.000 righe a ogni pagina.
 
 use crate::model::{
-    DateSource, ExcludeTarget, PlanCounts, PlanPage, PlanQuery, PlanStatus, SortDir, SortKey,
+    DateSource, DestFolder, ExcludeTarget, PlanCounts, PlanPage, PlanQuery, PlanStatus, SortDir,
+    SortKey,
 };
 use crate::plan::{PlanData, PlanRow};
 use std::cmp::Ordering;
@@ -25,6 +26,27 @@ impl PlanData {
             items,
             total: order.len() as u32,
         }
+    }
+
+    /// Cartelle che l'operazione creerà o riempirà, con il numero di file per ciascuna.
+    /// Conta solo le righe che verranno davvero eseguite (non escluse, non saltate).
+    pub fn dest_folders(&self) -> Vec<DestFolder> {
+        let mut counts: std::collections::BTreeMap<&str, u32> = std::collections::BTreeMap::new();
+        for r in &self.rows {
+            let runs = matches!(r.status, PlanStatus::Ok | PlanStatus::Conflict)
+                && !r.excluded
+                && r.action != crate::model::PlanAction::Skip;
+            if let (true, Some(dir)) = (runs, r.dest_dir_rel.as_deref()) {
+                *counts.entry(dir).or_default() += 1;
+            }
+        }
+        counts
+            .into_iter()
+            .map(|(path, count)| DestFolder {
+                path: path.to_string(),
+                count,
+            })
+            .collect()
     }
 
     /// Imposta o toglie l'esclusione e restituisce i conteggi aggiornati.
@@ -337,6 +359,20 @@ mod tests {
         let c = p.set_excluded(&ExcludeTarget::Matching(q), true);
         assert_eq!(c.excluded, 1);
         assert!(p.rows[3].excluded);
+    }
+
+    #[test]
+    fn le_cartelle_di_destinazione_contano_solo_cio_che_verra_eseguito() {
+        let mut p = small();
+        // b.jpg (Ok, 2024/03), A.jpg (Conflict ma con azione Move, 2023/01),
+        // d.jpg (Duplicate, non eseguito), c.jpg (senza data).
+        let f = p.dest_folders();
+        let as_pairs: Vec<(&str, u32)> = f.iter().map(|d| (d.path.as_str(), d.count)).collect();
+        assert_eq!(as_pairs, [("2023/01", 1), ("2024/03", 1)]);
+        p.set_excluded(&ExcludeTarget::Ids(vec![0]), true);
+        let f = p.dest_folders();
+        assert_eq!(f.len(), 1);
+        assert_eq!(f[0].path, "2023/01");
     }
 
     #[test]

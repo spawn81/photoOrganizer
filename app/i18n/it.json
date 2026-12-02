@@ -92,7 +92,8 @@
       "one": "{count} riga",
       "other": "{count} righe"
     },
-    "resizeColumn": "Ridimensiona la colonna {name}"
+    "resizeColumn": "Ridimensiona la colonna {name}",
+    "activeRow": "Riga {index} di {total}"
   },
   "status": {
     "ok": "Ok",
@@ -131,7 +132,13 @@
     },
     "counts": "{ok} ok · {conflict} conflitti · {duplicate} duplicati · {noDate} senza data",
     "excluded": "{count} esclusi",
-    "undoUnavailable": "Nulla da annullare."
+    "undoUnavailable": "Nulla da annullare.",
+    "idleReady": "Premi Anteprima per vedere cosa verrà fatto.",
+    "willRun": {
+      "one": "{count} file da elaborare",
+      "other": "{count} file da elaborare"
+    },
+    "scanningTitle": "Preparazione dell’anteprima"
   },
   "summary": {
     "title": "Operazione completata",
@@ -202,5 +209,10 @@
     "previewReady": "Anteprima pronta.",
     "operationDone": "Operazione completata.",
     "operationCancelled": "Operazione interrotta."
+  },
+  "tree": {
+    "title": "Struttura",
+    "label": "Cartelle che verranno create",
+    "empty": "Nessuna cartella da creare."
   }
 }

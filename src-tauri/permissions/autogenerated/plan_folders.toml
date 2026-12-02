@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-plan-folders"
+description = "Enables the plan_folders command without any pre-configured scope."
+commands.allow = ["plan_folders"]
+
+[[permission]]
+identifier = "deny-plan-folders"
+description = "Denies the plan_folders command without any pre-configured scope."
+commands.deny = ["plan_folders"]

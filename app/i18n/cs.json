@@ -94,7 +94,8 @@
       "many": "{count} řádku",
       "other": "{count} řádků"
     },
-    "resizeColumn": "Změnit šířku sloupce {name}"
+    "resizeColumn": "Změnit šířku sloupce {name}",
+    "activeRow": "Řádek {index} z {total}"
   },
   "status": {
     "ok": "V pořádku",
@@ -137,7 +138,15 @@
     },
     "counts": "{ok} v pořádku · {conflict} konfliktů · {duplicate} duplikátů · {noDate} bez data",
     "excluded": "vyloučeno: {count}",
-    "undoUnavailable": "Není co vracet."
+    "undoUnavailable": "Není co vracet.",
+    "idleReady": "Stisknutím Náhledu uvidíte, co se stane.",
+    "willRun": {
+      "one": "{count} soubor ke zpracování",
+      "few": "{count} soubory ke zpracování",
+      "many": "{count} souboru ke zpracování",
+      "other": "{count} souborů ke zpracování"
+    },
+    "scanningTitle": "Příprava náhledu"
   },
   "summary": {
     "title": "Operace dokončena",
@@ -210,5 +219,10 @@
     "previewReady": "Náhled je připraven.",
     "operationDone": "Operace dokončena.",
     "operationCancelled": "Operace přerušena."
+  },
+  "tree": {
+    "title": "Struktura",
+    "label": "Složky, které vzniknou",
+    "empty": "Nevzniknou žádné složky."
   }
 }

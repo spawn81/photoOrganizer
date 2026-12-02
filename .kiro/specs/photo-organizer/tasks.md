@@ -204,7 +204,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: dialog nativo e drop di una cartella; drop di file o più elementi rifiutato con messaggio; errore di cartella vietata mostrato nella lingua scelta.
   - Requisiti: R1.1–R1.3.
 
-- [ ] **8.3 Pannello di configurazione**
+- [x] **8.3 Pannello di configurazione** (FilterGroup, LayoutPicker, ConfigPanel; anno validato a 4 cifre, estensioni pulite come in Rust, esempi delle strutture uguali a quelli prodotti da Rust e nella lingua dei nomi delle cartelle; durante un'operazione tutto è disabilitato; la marcatura "anteprima non aggiornata" sta in `useSession`, 34 test. **Non verificato:** aspetto e spaziature a vista)
   - File: `ConfigPanel.vue`, `FilterGroup.vue`, `LayoutPicker.vue`.
   - Criteri: filtri, estensioni modificabili, 4 strutture con percorso di esempio aggiornato dal vivo, modalità, sottocartelle, destinazione, politica conflitti; ogni modifica dopo l'anteprima la marca non aggiornata e disabilita "Organizza".
   - Requisiti: R3, R4.3, R5, R6.5.

@@ -263,6 +263,9 @@ pub struct PlanCounts {
     pub ignored: u32,
     pub already_in_place: u32,
     pub excluded: u32,
+    /// Righe che l'esecuzione sposterà o copierà davvero: `Ok` e `Conflict` con azione
+    /// diversa da `Skip`, non escluse.
+    pub will_run: u32,
 }
 
 /// Il piano espone solo i conteggi: le righe restano in Rust e il frontend
@@ -310,6 +313,14 @@ pub struct PlanQuery {
 pub struct PlanPage {
     pub items: Vec<PlanItem>,
     pub total: u32,
+}
+
+/// Una cartella di destinazione e quanti file ci finiranno.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+pub struct DestFolder {
+    /// Percorso relativo alla radice di destinazione, con `/` (es. `2024/03`).
+    pub path: String,
+    pub count: u32,
 }
 
 /// A quali righe si applica un'esclusione.

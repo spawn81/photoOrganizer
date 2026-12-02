@@ -16,8 +16,8 @@ use photo_core::exec::{ExecOptions, Throttled};
 use photo_core::fsops::FsOptions;
 use photo_core::manifest::{execute_and_record, ManifestStore, ManifestSummary};
 use photo_core::model::{
-    ExcludeTarget, ExecutionReport, FileEntry, PathRepr, Plan, PlanCounts, PlanOptions, PlanPage,
-    PlanQuery, UndoReport,
+    DestFolder, ExcludeTarget, ExecutionReport, FileEntry, PathRepr, Plan, PlanCounts, PlanOptions,
+    PlanPage, PlanQuery, UndoReport,
 };
 use photo_core::paths::validate_folder as validate_folder_path;
 use photo_core::plan::{build_rows, scan_exclusions};
@@ -233,6 +233,18 @@ pub async fn query_plan(
     let plan = state.plan(plan_id)?;
     let mut plan = plan.lock().unwrap_or_else(|e| e.into_inner());
     Ok(plan.query(&query, offset as usize, limit.min(MAX_PAGE) as usize))
+}
+
+/// Cartelle di destinazione con il numero di file, per l'albero della struttura.
+#[tauri::command]
+#[specta::specta]
+pub async fn plan_folders(
+    state: State<'_, AppState>,
+    plan_id: u32,
+) -> Result<Vec<DestFolder>, AppError> {
+    let plan = state.plan(plan_id)?;
+    let plan = plan.lock().unwrap_or_else(|e| e.into_inner());
+    Ok(plan.dest_folders())
 }
 
 /// Esclude o riabilita righe del piano, per `id` o per filtro.

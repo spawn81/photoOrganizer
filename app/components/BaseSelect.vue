@@ -4,6 +4,8 @@ import { useId } from 'vue'
 const props = defineProps<{
   modelValue: T
   label: string
+  /** Nasconde l'etichetta alla vista ma la lascia ai lettori di schermo. */
+  hideLabel?: boolean
   options: ReadonlyArray<{ value: T; label: string; disabled?: boolean }>
   disabled?: boolean
 }>()
@@ -21,7 +23,7 @@ function onChange(e: Event) {
 
 <template>
   <div class="flex flex-col gap-1">
-    <label :for="id" class="text-body text-text-2">{{ label }}</label>
+    <label :for="id" :class="hideLabel ? 'sr-only' : 'text-body text-text-2'">{{ label }}</label>
     <select
       :id="id"
       :disabled="disabled"

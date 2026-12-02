@@ -12,6 +12,7 @@
     "allow-scan-folder",
     "allow-build-plan",
     "allow-query-plan",
+    "allow-plan-folders",
     "allow-set-excluded",
     "allow-execute-plan",
     "allow-cancel-operation",

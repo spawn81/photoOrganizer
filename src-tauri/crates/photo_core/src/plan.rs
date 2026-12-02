@@ -92,6 +92,12 @@ impl PlanData {
             if r.excluded {
                 c.excluded += 1;
             }
+            if matches!(r.status, PlanStatus::Ok | PlanStatus::Conflict)
+                && !r.excluded
+                && r.action != PlanAction::Skip
+            {
+                c.will_run += 1;
+            }
         }
         c
     }
@@ -464,6 +470,17 @@ mod tests {
         let e =
             build_rows(found.entries, d.path(), d.path(), &options(), &c, |_, _| {}).unwrap_err();
         assert_eq!(e.code(), "cancelled");
+    }
+
+    #[test]
+    fn will_run_conta_solo_cio_che_verra_eseguito() {
+        let d = sample();
+        let mut p = plan(d.path(), d.path(), &options());
+        assert_eq!(p.counts().will_run, 3); // 3 con data; 1 senza data non conta
+        p.rows[0].excluded = true;
+        assert_eq!(p.counts().will_run, 2);
+        p.rows[1].action = PlanAction::Skip;
+        assert_eq!(p.counts().will_run, 1);
     }
 
     #[test]

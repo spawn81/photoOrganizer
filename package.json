@@ -23,6 +23,7 @@
     "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
+    "@tanstack/vue-virtual": "3.13.57",
     "@tauri-apps/api": "2.13.0",
     "nuxt": "4.4.8",
     "vue": "3.5.46"

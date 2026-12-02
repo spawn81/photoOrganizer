@@ -4,6 +4,8 @@ import { computed, useId } from 'vue'
 const props = defineProps<{
   modelValue: string
   label: string
+  /** Nasconde l'etichetta alla vista ma la lascia ai lettori di schermo. */
+  hideLabel?: boolean
   hint?: string
   error?: string
   disabled?: boolean
@@ -28,7 +30,7 @@ function onInput(e: Event) {
 
 <template>
   <div class="flex flex-col gap-1">
-    <label :for="id" class="text-body text-text-2">{{ label }}</label>
+    <label :for="id" :class="hideLabel ? 'sr-only' : 'text-body text-text-2'">{{ label }}</label>
     <input
       :id="id"
       :value="modelValue"

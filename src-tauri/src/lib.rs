@@ -22,6 +22,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             commands::scan_folder,
             commands::build_plan,
             commands::query_plan,
+            commands::plan_folders,
             commands::set_excluded,
             commands::execute_plan,
             commands::cancel_operation,
@@ -43,6 +44,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
         .typ::<PlanQuery>()
         .typ::<PlanPage>()
         .typ::<ExcludeTarget>()
+        .typ::<DestFolder>()
         .typ::<ExecProgress>()
         .typ::<ManifestSummary>()
         .typ::<Settings>()
@@ -127,7 +129,7 @@ mod tests {
     #[test]
     fn comandi_registrati_manifest_e_capability_coincidono() {
         let registered = registered_commands();
-        assert_eq!(registered.len(), 13, "{registered:?}");
+        assert_eq!(registered.len(), 14, "{registered:?}");
         assert_eq!(
             registered,
             manifest_commands(),

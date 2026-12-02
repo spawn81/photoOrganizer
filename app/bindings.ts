@@ -18,6 +18,8 @@ export const commands = {
 	buildPlan: (source: PathRepr, dest: PathRepr | null, options: PlanOptions, onEvent: Channel<PlanEvent>, _options?: InvokeOptions) => __TAURI_INVOKE<Plan>("build_plan", { source, dest, options, onEvent }, _options),
 	/**  Una finestra di righe dell'anteprima, ordinata e filtrata. */
 	queryPlan: (planId: number, query: PlanQuery, offset: number, limit: number, options?: InvokeOptions) => __TAURI_INVOKE<PlanPage>("query_plan", { planId, query, offset, limit }, options),
+	/**  Cartelle di destinazione con il numero di file, per l'albero della struttura. */
+	planFolders: (planId: number, options?: InvokeOptions) => __TAURI_INVOKE<DestFolder[]>("plan_folders", { planId }, options),
 	/**  Esclude o riabilita righe del piano, per `id` o per filtro. */
 	setExcluded: (planId: number, target: ExcludeTarget, excluded: boolean, options?: InvokeOptions) => __TAURI_INVOKE<PlanCounts>("set_excluded", { planId, target, excluded }, options),
 	/**  Esegue il piano. Alla fine il piano non è più valido: va ricreato. */
@@ -57,6 +59,13 @@ export type DateSource =
 "Exif" | 
 /**  Data di creazione dei metadati di un video. */
 "VideoMeta" | "FileName" | "Modified";
+
+/**  Una cartella di destinazione e quanti file ci finiranno. */
+export type DestFolder = {
+	/**  Percorso relativo alla radice di destinazione, con `/` (es. `2024/03`). */
+	path: string,
+	count: number,
+};
 
 export type DetectedDate = {
 	date: CivilDate,
@@ -210,6 +219,11 @@ export type PlanCounts = {
 	ignored: number,
 	already_in_place: number,
 	excluded: number,
+	/**
+	 *  Righe che l'esecuzione sposterà o copierà davvero: `Ok` e `Conflict` con azione
+	 *  diversa da `Skip`, non escluse.
+	 */
+	will_run: number,
 };
 
 /**  Avanzamento della preparazione dell'anteprima. */
