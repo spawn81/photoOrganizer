@@ -176,7 +176,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: `@theme` con palette azzerata e token di design 8.2; temi chiaro e scuro separati su `data-theme`; "sistema" segue `prefers-color-scheme`; `prefers-reduced-motion` azzera le transizioni; font di sistema, numeri tabulari; script che calcola i contrasti dei token e fallisce sotto 4,5:1 per il testo (WCAG AA).
   - Requisiti: N5.2, N5.3, N6.2, R12.1.
 
-- [ ] **7.2 Componenti base**
+- [x] **7.2 Componenti base** (BaseButton, BaseField, BaseSelect, BaseCheckbox, BaseRadioGroup, ProgressBar, ErrorBanner, ConfirmDialog su elementi nativi: tastiera, focus e `<dialog>` modale senza codice aggiuntivo; 31 test di rendering, associazione etichette, aria e Esc. Un test ha trovato `autofocus="false"` scritto come testo e l'ho corretto. **Non verificato:** focus ring e hover a vista, riportare il focus al chiamante dopo la chiusura del dialog in un browser reale)
   - File: `app/components/Base{Button,Field,Select,Checkbox,Radio}.vue`, `ConfirmDialog.vue`, `ErrorBanner.vue`, `ProgressBar.vue`.
   - Criteri: stati hover, focus visibile (2 px), disabilitato, errore, in entrambi i temi; navigazione da tastiera; dialog chiuso con Esc e focus restituito al chiamante; transizioni ≤150 ms; test Vitest di rendering e tastiera.
   - Requisiti: N5.1, N6.
