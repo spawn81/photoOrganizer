@@ -14,6 +14,7 @@ specta = { version = "=2.0.0-rc.28", features = ["derive"] }
 specta-typescript = "=0.0.15"
 chrono = { version = "=0.4.45", default-features = false, features = ["clock", "std"] }
 nom-exif = "=3.8.0"
+unicode-normalization = "=0.1.26"
 walkdir = "=2.5.1"
 regex = { version = "=1.13.2", default-features = false, features = ["std", "perf"] }
 

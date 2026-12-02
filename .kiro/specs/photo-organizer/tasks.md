@@ -95,7 +95,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: con `tempfile`: ricorsiva opzionale; estensioni senza distinzione maiuscole; symlink fuori sorgente non seguiti; junction ignorate (test Windows); `CancelToken` interrompe la scansione; ordine deterministico.
   - Requisiti: R3.2, R5.2, R11.3, N1.4.
 
-- [ ] **4.3 Strutture di destinazione e lingua delle cartelle**
+- [x] **4.3 Strutture di destinazione e lingua delle cartelle** (nomi ceci dei mesi: nominativo singolare, da far rivedere a un madrelingua)
   - File: `photo_core/src/layout.rs`.
   - Criteri: test per i 4 layout × 12 mesi × `It|Cs`; sanificazione Windows; normalizzazione NFC.
   - Requisiti: R4.1, R4.2, R4.4, R13.3.

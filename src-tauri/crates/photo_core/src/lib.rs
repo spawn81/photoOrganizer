@@ -6,6 +6,7 @@
 pub mod cancel;
 pub mod date;
 pub mod error;
+pub mod layout;
 pub mod model;
 pub mod paths;
 pub mod scan;
