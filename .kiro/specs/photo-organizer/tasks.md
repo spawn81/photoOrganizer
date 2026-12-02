@@ -52,7 +52,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
     - Profilo release con `lto`, `codegen-units = 1`, `strip` (design 1.3).
   - Requisiti: N3.1.
 
-- [ ] **2.2 Modello dati con derive dei binding**
+- [x] **2.2 Modello dati con derive dei binding**
   - File: `photo_core/src/model.rs`.
   - Criteri: tutti i tipi di design 3 esistono (`PathRepr`, `FileEntry`, `DateSource`, `PlanItem`, `Plan`, `PlanOptions` con `folder_lang`, `ExecutionReport`, `UndoManifest` con `schema_version`); test di serializzazione serde andata e ritorno, incluso un `PathRepr` non UTF-8.
   - Requisiti: N3.2, R9.1, R11.1.

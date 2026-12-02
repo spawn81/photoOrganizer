@@ -4,5 +4,6 @@
 //! si può testare con `cargo test -p photo_core`.
 
 pub mod error;
+pub mod model;
 
 pub use error::{Error, Result};
