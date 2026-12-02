@@ -1,0 +1,22 @@
+{
+  "name": "photo-organizer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Organizzatore Foto: ordina foto e video per data",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "nuxt": "4.4.8",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0",
+    "typescript": "5.9.3"
+  }
+}
