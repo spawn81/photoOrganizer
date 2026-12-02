@@ -105,7 +105,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: filtri anno/mese/tipo basati sulla data determinata; nessun filtro = tutto; stati `Ok`, `NoDate`, `Ignored`, `AlreadyInPlace`; destinazione annidata nella sorgente gestita; piano di 100.000 file sintetici costruito in tempi accettabili (misura registrata, non assertiva).
   - Requisiti: R3, R5.3–5.5, R6.3, N1.1.
 
-- [ ] **4.5 Conflitti e duplicati**
+- [x] **4.5 Conflitti e duplicati** (nota: i confronti con file già su disco girano in parallelo; quelli tra due righe dello stesso piano sono sequenziali perché dipendono dall'ordine)
   - File: `photo_core/src/conflict.rs`.
   - Criteri: destinazione esistente con politica `Skip` e `Rename` (`(1)`, `(2)`); dimensione uguale + hash uguale → `Duplicate`; due righe sulla stessa destinazione; hash solo a dimensioni uguali; mai sovrascrittura.
   - Requisiti: R7.

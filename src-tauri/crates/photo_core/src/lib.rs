@@ -4,8 +4,10 @@
 //! si può testare con `cargo test -p photo_core`.
 
 pub mod cancel;
+pub mod conflict;
 pub mod date;
 pub mod error;
+pub mod hashing;
 pub mod layout;
 pub mod model;
 pub mod paths;

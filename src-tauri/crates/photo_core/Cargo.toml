@@ -12,6 +12,7 @@ thiserror = "=2.0.21"
 serde = { version = "=1.0.229", features = ["derive"] }
 specta = { version = "=2.0.0-rc.28", features = ["derive"] }
 specta-typescript = "=0.0.15"
+blake3 = "=1.8.9"
 chrono = { version = "=0.4.45", default-features = false, features = ["clock", "std"] }
 nom-exif = "=3.8.0"
 unicode-normalization = "=0.1.26"
