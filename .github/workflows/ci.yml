@@ -58,6 +58,9 @@ jobs:
       - name: Build del frontend
         run: pnpm generate
 
+      - name: Budget di peso del frontend
+        run: pnpm check:bundle
+
       - name: Tipi (vue-tsc)
         run: pnpm typecheck
 

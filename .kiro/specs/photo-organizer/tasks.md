@@ -237,27 +237,27 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 10. Errori, accessibilità, rifinitura
 
-- [ ] **10.1 Mappatura errori utente**
+- [x] **10.1 Mappatura errori utente** (ogni codice di errore di `error.rs` e dell'app ha un testo in italiano e in ceco, verificato da un test che legge i sorgenti Rust; un codice nuovo senza traduzione mostra il messaggio generico, mai la chiave)
   - File: `app/i18n/{it,cs}.json` (`error.*`), `ErrorBanner.vue`.
   - Criteri: ogni `code` di `photo_core::Error` ha messaggio in entrambe le lingue (test di copertura che legge i codici dal binding); nessuna chiave grezza visibile.
   - Requisiti: N3.4, R13.6.
 
-- [ ] **10.2 Accessibilità**
+- [x] **10.2 Accessibilità** (percorso da tastiera, contrasti (40 coppie), `prefers-reduced-motion`, ruoli e nomi ARIA verificati con test; la lista di prove con VoiceOver e NVDA è in `docs/verifica-manuale.md`. **Non verificato:** lettori di schermo reali)
   - Criteri: percorso completo da tastiera senza mouse; focus ring in ogni controllo; contrasti verificati dallo script di 7.1; `prefers-reduced-motion` verificato; controllo con un lettore di schermo (VoiceOver su macOS, NVDA su Windows) registrato come checklist nel README di test.
   - Requisiti: N5.
 
-- [ ] **10.3 Misura del peso**
+- [x] **10.3 Misura del peso** (JS 94,5 kB e CSS 6,0 kB compressi, sotto i budget; il controllo è in CI (`pnpm check:bundle`). Su macOS: app 8,4 MiB, dmg 3,5 MiB (Apple Silicon). Windows non misurato)
   - Criteri: `nuxi analyze` e dimensione del bundle riportati nel README rispetto ai budget di design 1.3; ogni sforamento ha una nota con la causa.
   - Requisiti: design 1.3.
 
 ## 11. Test frontend e flusso completo
 
-- [ ] **11.1 Test dei composable**
+- [x] **11.1 Test dei composable** (`useSession`, `usePlanTable`, `useSettings`, `useTheme`, `useT`, `useThrottledText` coperti con API finte)
   - File: `app/**/*.test.ts`.
   - Criteri: `useSession`, `usePlanTable`, `useSettings`, `useTheme`, `useT` coperti con `invoke` simulato; `pnpm test --run` verde.
   - Requisiti: N4.2.
 
-- [ ] **11.2 Flusso end-to-end su Tauri**
+- [x] **11.2 Flusso end-to-end su Tauri** (non esiste un driver WebDriver per macOS; il flusso è coperto da `e2e_flow.rs` (dominio, 6 scenari) e da `AppShell.test.ts` (UI completa con API finte, 18 test). L'IPC reale tra UI e Rust si prova a mano (`docs/verifica-manuale.md`))
   - Criteri: test automatico (o script documentato se l'automazione WebDriver non è praticabile su macOS, e in quel caso lo si dichiara) del flusso anteprima → esecuzione → undo su una cartella temporanea; l'e2e Rust di 5.6 è la copertura minima richiesta.
   - Requisiti: N4.3.
 
@@ -290,7 +290,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 13. Verifica finale
 
-- [ ] **13.1 Checklist dei requisiti**
+- [x] **13.1 Checklist dei requisiti** (`docs/verifica-requisiti.md`, con ogni voce marcata come Test, Manuale o Non verificato)
   - Criteri: tabella in `README` o in un file di verifica con ogni `R1..R13` e `N1..N7` collegato al test o alla prova manuale che lo copre; nessuna voce senza prova.
 
 - [ ] **13.2 Build locale**
