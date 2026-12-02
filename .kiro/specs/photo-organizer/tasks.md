@@ -142,7 +142,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: default; scrittura atomica; file corrotto o versione sconosciuta → default e avviso; campi di design 6.7.
   - Requisiti: R12, R13.2.
 
-- [ ] **5.6 Test end-to-end del dominio**
+- [x] **5.6 Test end-to-end del dominio** (6 scenari: flusso completo con EXIF, nome, conflitti e duplicati; copia; annullamento a metà; esclusioni; mesi ceci; riesecuzione)
   - File: `photo_core/tests/e2e_flow.rs`.
   - Criteri: su `tempfile`, piano → esecuzione → verifica dell'albero → undo → stato finale identico all'iniziale (elenco e hash); variante con cancellazione a metà e undo parziale.
   - Requisiti: N4.3.
