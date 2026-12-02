@@ -26,8 +26,20 @@ tauri-build = { version = "=2.8.0", features = [] }
 
 [dependencies]
 tauri = { version = "=2.13.0", features = [] }
+photo_core = { path = "crates/photo_core" }
+tauri-specta = { version = "=2.0.0-rc.29", features = ["derive", "typescript"] }
+specta = { version = "=2.0.0-rc.28", features = ["derive"] }
+specta-typescript = "=0.0.15"
+serde = { version = "=1.0.229", features = ["derive"] }
 
 [profile.release]
 lto = "fat"
 codegen-units = 1
 strip = true
+
+# Riduce lo spazio su disco delle build di sviluppo (info di debug minime).
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

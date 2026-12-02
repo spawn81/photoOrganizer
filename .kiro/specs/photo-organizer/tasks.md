@@ -57,7 +57,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
   - Criteri: tutti i tipi di design 3 esistono (`PathRepr`, `FileEntry`, `DateSource`, `PlanItem`, `Plan`, `PlanOptions` con `folder_lang`, `ExecutionReport`, `UndoManifest` con `schema_version`); test di serializzazione serde andata e ritorno, incluso un `PathRepr` non UTF-8.
   - Requisiti: N3.2, R9.1, R11.1.
 
-- [ ] **2.3 Pipeline di generazione dei binding**
+- [x] **2.3 Pipeline di generazione dei binding** (esito: `pnpm bindings` rigenera `app/bindings.ts` da un test; campi a 64 bit marcati `specta_typescript::Number`; `disable_serde_phases` evita i doppi tipi `_Serialize`/`_Deserialize`; profilo dev con debug ridotto per risparmiare disco)
   - File: `src-tauri/src/lib.rs`, `app/bindings.ts` (generato), script `pnpm bindings`.
   - Criteri: un comando di prova `ping` appare in `app/bindings.ts`; `pnpm bindings && git diff --exit-code app/bindings.ts` è pulito; nessun tipo duplicato a mano in `app/`.
   - Requisiti: N3.2.

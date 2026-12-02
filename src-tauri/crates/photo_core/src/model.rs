@@ -1,8 +1,9 @@
 //! Tipi condivisi tra dominio, comandi Tauri e frontend.
 //!
 //! I tipi derivano `specta::Type`: i binding TypeScript si generano da qui.
-//! I numeri a 64 bit (dimensioni, timestamp) restano sotto 2^53, quindi
-//! l'export TypeScript li tratta come `number`.
+//! `specta-typescript` vieta i tipi a 64 bit. I campi `u64`/`i64` (dimensioni,
+//! timestamp) restano sotto 2^53, quindi sono marcati `#[specta(type = specta_typescript::Number)]`
+//! e in TypeScript diventano `number`.
 
 use serde::{Deserialize, Serialize};
 use specta::Type;
@@ -119,8 +120,10 @@ pub struct FileEntry {
     pub id: u32,
     pub path: PathRepr,
     pub kind: MediaKind,
+    #[specta(type = specta_typescript::Number)]
     pub size: u64,
     /// Data di modifica, secondi Unix.
+    #[specta(type = specta_typescript::Number)]
     pub modified: i64,
 }
 
@@ -308,8 +311,10 @@ pub enum ManifestOpKind {
 pub struct ManifestOp {
     pub src: PathRepr,
     pub dst: PathRepr,
+    #[specta(type = specta_typescript::Number)]
     pub size: u64,
     /// Data di modifica del file al momento dell'operazione, secondi Unix.
+    #[specta(type = specta_typescript::Number)]
     pub modified: i64,
     pub kind: ManifestOpKind,
 }
@@ -319,6 +324,7 @@ pub struct UndoManifest {
     pub schema_version: u32,
     pub op_id: String,
     /// Secondi Unix.
+    #[specta(type = specta_typescript::Number)]
     pub created_at: i64,
     pub mode: Mode,
     pub dest_root: PathRepr,
