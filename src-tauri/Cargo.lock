@@ -2275,6 +2275,8 @@ dependencies = [
 name = "photo_core"
 version = "0.1.0"
 dependencies = [
+ "chrono",
+ "regex",
  "serde",
  "serde_json",
  "specta",

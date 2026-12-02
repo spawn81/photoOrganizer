@@ -64,7 +64,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 ## 3. `photo_core`: data
 
-- [ ] **3.1 Parsing della data dal nome file**
+- [x] **3.1 Parsing della data dal nome file** (nota: `regex` non ha lookaround, i confini di cifra sono controllati a mano; sono accettate anche stringhe compatte da 14 e 17 cifre)
   - File: `photo_core/src/date/filename.rs`.
   - Criteri: test a tabella con tutti i casi di design 6.1 (inclusi mese 13, 30 febbraio, numero lungo senza data, anno fuori intervallo) e i pattern di R2.3.
   - Requisiti: R2.3, R2.4.
