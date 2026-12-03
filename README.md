@@ -1,4 +1,4 @@
-# Organizzatore Foto
+# Photo Organizer
 
 [![Ultima versione](https://img.shields.io/github/v/release/spawn81/photoOrganizer?label=ultima%20versione&color=0f6e6e)](https://github.com/spawn81/photoOrganizer/releases/latest)
 [![Scarica](https://img.shields.io/badge/scarica-Windows%20%C2%B7%20macOS-0f6e6e)](https://github.com/spawn81/photoOrganizer/releases/latest)
@@ -13,10 +13,10 @@ Prima di spostare o copiare qualsiasi file mostra un'anteprima con la data trova
 
 Gli installer dell'ultima versione sono nella pagina [**Releases**](https://github.com/spawn81/photoOrganizer/releases/latest).
 
-| Sistema                       | File                                     |
-| ----------------------------- | ---------------------------------------- |
-| Windows                       | `Organizzatore.Foto_x.y.z_x64-setup.exe` |
-| macOS (Apple Silicon e Intel) | `Organizzatore.Foto_x.y.z_universal.dmg` |
+| Sistema                       | File                                  |
+| ----------------------------- | ------------------------------------- |
+| Windows                       | `Photo.Organizer_x.y.z_x64-setup.exe` |
+| macOS (Apple Silicon e Intel) | `Photo.Organizer_x.y.z_universal.dmg` |
 
 Su macOS apri il `.dmg` e trascina l'app nella cartella Applicazioni. I file non sono firmati: alla prima apertura il sistema mostra un avviso (vedi [Avvisi con installer non firmati](#avvisi-con-installer-non-firmati)).
 
@@ -109,7 +109,7 @@ I passi di firma non sono stati provati con certificati reali: al primo tentativ
 ### Avvisi con installer non firmati
 
 - **Windows (SmartScreen)**: compare "Windows ha protetto il PC". Premi _Ulteriori informazioni_, poi _Esegui comunque_. L'avviso scompare solo con un certificato di firma e una reputazione costruita nel tempo.
-- **macOS (Gatekeeper)**: l'app non firmata viene bloccata al primo avvio. Apri _Impostazioni di Sistema → Privacy e sicurezza_ e premi _Apri comunque_ accanto al nome dell'app. In alternativa, da terminale: `xattr -dr com.apple.quarantine "/Applications/Organizzatore Foto.app"`.
+- **macOS (Gatekeeper)**: l'app non firmata viene bloccata al primo avvio. Apri _Impostazioni di Sistema → Privacy e sicurezza_ e premi _Apri comunque_ accanto al nome dell'app. In alternativa, da terminale: `xattr -dr com.apple.quarantine "/Applications/Photo Organizer.app"`.
 
 ## Sicurezza
 

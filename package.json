@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Organizzatore Foto: ordina foto e video per data",
+  "description": "Photo Organizer: ordina foto e video per data",
   "license": "GPL-3.0-only",
   "packageManager": "pnpm@12.23.0",
   "engines": {

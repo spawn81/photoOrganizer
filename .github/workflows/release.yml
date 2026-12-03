@@ -114,7 +114,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: Organizzatore Foto ${{ github.ref_name }}
+          releaseName: Photo Organizer ${{ github.ref_name }}
           releaseBody: Vedi gli allegati per scaricare l'installer. Se l'installer non è firmato, il sistema mostrerà un avviso (vedi il README).
           releaseDraft: false
           prerelease: false

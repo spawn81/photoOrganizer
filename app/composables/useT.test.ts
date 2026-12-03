@@ -218,7 +218,14 @@ describe('coerenza dei cataloghi it e cs', () => {
     const identical = Object.keys(catalogs.it).filter(
       (k) =>
         catalogs.it[k] === catalogs.cs[k] &&
-        !['table.noDate', 'source.exif', 'language.cs', 'language.it', 'status.ok'].includes(k) &&
+        ![
+          'table.noDate',
+          'source.exif',
+          'language.cs',
+          'language.it',
+          'status.ok',
+          'app.title',
+        ].includes(k) &&
         catalogs.it[k]!.length > 4,
     )
     expect(identical).toEqual([])

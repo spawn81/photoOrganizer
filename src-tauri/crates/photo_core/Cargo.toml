@@ -1,7 +1,7 @@
 [package]
 name = "photo_core"
 version.workspace = true
-description = "Dominio di Organizzatore Foto: date, piano, esecuzione, undo (senza Tauri)"
+description = "Dominio di Photo Organizer: date, piano, esecuzione, undo (senza Tauri)"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

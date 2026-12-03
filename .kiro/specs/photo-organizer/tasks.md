@@ -1,4 +1,4 @@
-# Task: Organizzatore Foto
+# Task: Photo Organizer
 
 Ogni task indica obiettivo, file toccati, criteri di accettazione verificabili e requisiti (vedi `requirements.md` e `design.md`). I task vanno eseguiti in ordine. Un task è chiuso solo quando tutti i suoi criteri sono stati verificati con un comando o un test.
 

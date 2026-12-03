@@ -1,4 +1,4 @@
-# Design: Organizzatore Foto
+# Design: Photo Organizer
 
 Riferimenti ai requisiti: `R1..R13`, `N1..N7` (vedi `requirements.md`).
 

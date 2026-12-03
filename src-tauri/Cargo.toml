@@ -11,7 +11,7 @@ license = "GPL-3.0-only"
 [package]
 name = "photo-organizer"
 version.workspace = true
-description = "Organizzatore Foto: ordina foto e video per data"
+description = "Photo Organizer: ordina foto e video per data"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

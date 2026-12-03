@@ -1,4 +1,4 @@
-# Requisiti: Organizzatore Foto
+# Requisiti: Photo Organizer
 
 Porting di una utility Python/Tkinter in app desktop **Tauri v2 + Nuxt + Vue 3 + TypeScript**. UI e testi in italiano.
 
