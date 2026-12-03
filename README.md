@@ -1,8 +1,24 @@
 # Organizzatore Foto
 
+[![Ultima versione](https://img.shields.io/github/v/release/spawn81/photoOrganizer?label=ultima%20versione&color=0f6e6e)](https://github.com/spawn81/photoOrganizer/releases/latest)
+[![Scarica](https://img.shields.io/badge/scarica-Windows%20%C2%B7%20macOS-0f6e6e)](https://github.com/spawn81/photoOrganizer/releases/latest)
+[![Licenza: GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-0f6e6e)](LICENSE)
+[![CI](https://github.com/spawn81/photoOrganizer/actions/workflows/ci.yml/badge.svg)](https://github.com/spawn81/photoOrganizer/actions/workflows/ci.yml)
+
 App desktop che ordina foto e video in cartelle per data di scatto. Funziona su Windows e macOS, in italiano e in ceco. Costruita con Tauri v2 (Rust), Nuxt 4 e Vue 3.
 
 Prima di spostare o copiare qualsiasi file mostra un'anteprima con la data trovata per ogni file e la sua fonte. Non sovrascrive mai nulla e ogni operazione si può annullare, anche dopo aver chiuso l'app.
+
+## Scaricare
+
+Gli installer dell'ultima versione sono nella pagina [**Releases**](https://github.com/spawn81/photoOrganizer/releases/latest).
+
+| Sistema                       | File                                     |
+| ----------------------------- | ---------------------------------------- |
+| Windows                       | `Organizzatore.Foto_x.y.z_x64-setup.exe` |
+| macOS (Apple Silicon e Intel) | `Organizzatore.Foto_x.y.z_universal.dmg` |
+
+Su macOS apri il `.dmg` e trascina l'app nella cartella Applicazioni. I file non sono firmati: alla prima apertura il sistema mostra un avviso (vedi [Avvisi con installer non firmati](#avvisi-con-installer-non-firmati)).
 
 ## Cosa fa
 
