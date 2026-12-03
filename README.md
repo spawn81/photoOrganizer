@@ -13,12 +13,13 @@ Prima di spostare o copiare qualsiasi file mostra un'anteprima con la data trova
 
 Gli installer dell'ultima versione sono nella pagina [**Releases**](https://github.com/spawn81/photoOrganizer/releases/latest).
 
-| Sistema                       | File                                  |
-| ----------------------------- | ------------------------------------- |
-| Windows                       | `Photo.Organizer_x.y.z_x64-setup.exe` |
-| macOS (Apple Silicon e Intel) | `Photo.Organizer_x.y.z_universal.dmg` |
+| Sistema                               | File                                  |
+| ------------------------------------- | ------------------------------------- |
+| Windows                               | `Photo.Organizer_x.y.z_x64-setup.exe` |
+| macOS Apple Silicon (M1 e successivi) | `Photo.Organizer_x.y.z_aarch64.dmg`   |
+| macOS Intel                           | `Photo.Organizer_x.y.z_x64.dmg`       |
 
-Su macOS apri il `.dmg` e trascina l'app nella cartella Applicazioni. I file non sono firmati: alla prima apertura il sistema mostra un avviso (vedi [Avvisi con installer non firmati](#avvisi-con-installer-non-firmati)).
+Se non sai quale Mac hai: menu Apple → _Informazioni su questo Mac_; "Chip Apple M…" è Apple Silicon, "Processore Intel" è Intel. Su macOS apri il `.dmg` e trascina l'app nella cartella Applicazioni. I file non sono firmati: alla prima apertura il sistema mostra un avviso (vedi [Avvisi con installer non firmati](#avvisi-con-installer-non-firmati)).
 
 ## Cosa fa
 
@@ -84,7 +85,7 @@ git tag v1.2.3
 git push origin main v1.2.3     # il tag avvia il workflow "Release"
 ```
 
-Il workflow verifica che il tag coincida con la versione, costruisce l'installer Windows (NSIS) e l'app macOS universale (`.dmg`), e **pubblica subito la release** su GitHub con gli installer allegati. Non c'è un passo di approvazione: il tag è la decisione di rilasciare. Se una build fallisce la release non viene pubblicata; se esce con un difetto, cancella la release e il tag (`git push origin :refs/tags/vX.Y.Z`) e rifai il tag con la versione corretta.
+Il workflow verifica che il tag coincida con la versione, costruisce l'installer Windows (NSIS) e due `.dmg` per macOS, uno per Apple Silicon e uno per Intel, e **pubblica subito la release** su GitHub con gli installer allegati. Non c'è un passo di approvazione: il tag è la decisione di rilasciare. Se una build fallisce la release non viene pubblicata; se esce con un difetto, cancella la release e il tag (`git push origin :refs/tags/vX.Y.Z`) e rifai il tag con la versione corretta.
 
 Per una prova usa un tag di prerelease (es. `v0.2.0-rc.1`): la release esce comunque pubblica, quindi cancellala dopo le verifiche.
 
@@ -122,14 +123,15 @@ I passi di firma non sono stati provati con certificati reali: al primo tentativ
 
 Misure di questa versione (non sono garanzie):
 
-| Voce                             | Valore           | Obiettivo |
-| -------------------------------- | ---------------- | --------- |
-| JavaScript caricato all'avvio    | ~94 kB compressi | < 150 kB  |
-| CSS                              | ~5 kB compressi  | < 30 kB   |
-| App macOS (Apple Silicon)        | 8,4 MiB          | n/d       |
-| Installer `.dmg` (Apple Silicon) | 3,5 MiB          | n/d       |
+| Voce                                | Valore           | Obiettivo |
+| ----------------------------------- | ---------------- | --------- |
+| JavaScript caricato all'avvio       | ~94 kB compressi | < 150 kB  |
+| CSS                                 | ~5 kB compressi  | < 30 kB   |
+| App macOS (Apple Silicon)           | 8,4 MiB          | n/d       |
+| Installer `.dmg` (Apple Silicon)    | 3,5 MiB          | n/d       |
+| Installer Windows (`x64-setup.exe`) | 4,7 MiB          | n/d       |
 
-L'installer Windows non è stato ancora misurato: la dimensione compare nel riepilogo del job di release.
+La dimensione di ogni installer compare anche nel riepilogo del job di release.
 
 ## Limiti noti
 

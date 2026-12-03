@@ -55,7 +55,7 @@ Prepara una cartella di prova **che puoi permetterti di rovinare**: 20–30 foto
 
 ## Solo macOS
 
-- [ ] `.dmg` universale: l'app si avvia su Apple Silicon e su Intel.
+- [ ] `.dmg` Apple Silicon (`aarch64`) su un Mac con chip M e `.dmg` Intel (`x64`) su un Mac Intel: entrambi si avviano.
 - [ ] Avviso Gatekeeper per l'app non firmata: si supera come descritto nel README.
 - [ ] Cartella su un volume esterno (exFAT/FAT): lo spostamento funziona (non esistono hard link, quindi usa la copia verificata).
 

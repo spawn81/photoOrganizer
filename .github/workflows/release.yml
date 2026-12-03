@@ -45,9 +45,17 @@ jobs:
           - name: Windows (NSIS)
             os: windows-latest
             args: --bundles nsis
-          - name: macOS (universale)
+          # Due build separate: un .dmg per Apple Silicon e uno per Intel, ciascuno con un
+          # solo binario (più leggero dell'universale). Il runner è Apple Silicon e compila
+          # per Intel in cross-compilazione.
+          - name: macOS (Apple Silicon)
             os: macos-latest
-            args: --target universal-apple-darwin --bundles app,dmg
+            target: aarch64-apple-darwin
+            args: --target aarch64-apple-darwin --bundles app,dmg
+          - name: macOS (Intel)
+            os: macos-latest
+            target: x86_64-apple-darwin
+            args: --target x86_64-apple-darwin --bundles app,dmg
     env:
       # Vero solo se i secrets della firma esistono: senza, la build non è firmata ma funziona.
       HAS_APPLE_SIGNING: ${{ secrets.APPLE_CERTIFICATE != '' }}
@@ -60,15 +68,15 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
-      - name: Target Rust per l'app universale di macOS
-        if: matrix.os == 'macos-latest'
-        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Target Rust per macOS
+        if: matrix.target != ''
+        run: rustup target add ${{ matrix.target }}
         working-directory: src-tauri
 
       - uses: Swatinem/rust-cache@v2.9.3
         with:
           workspaces: src-tauri
-          # Le due architetture di macOS non devono condividere la stessa cache.
+          # Ogni installer ha la sua cache: le due architetture di macOS non la condividono.
           key: ${{ matrix.name }}
 
       - run: pnpm install --frozen-lockfile

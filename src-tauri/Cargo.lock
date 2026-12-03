@@ -2645,7 +2645,7 @@ dependencies = [
 
 [[package]]
 name = "photo-organizer"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "photo_core",
  "serde",
@@ -2665,7 +2665,7 @@ dependencies = [
 
 [[package]]
 name = "photo_core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "blake3",
  "chrono",
