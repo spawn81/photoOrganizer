@@ -8,12 +8,12 @@ Versioni lette da registro npm e crates.io il 2 dicembre 2026. Da pinnare esatte
 
 | Area | Scelta | Motivo / stato |
 |---|---|---|
-| Node | 22.17.1 (`.nvmrc`, `engines`) | Versione installata. |
+| Node | 24.16.0 (`.nvmrc`, `engines`) | Versione installata (prima era la 22.17.1). |
 | Gestore pacchetti | pnpm 12.23.0 (`packageManager`) | Già installato, nessun lockfile preesistente. |
 | Rust | 1.100.1 (`rust-toolchain.toml` alla radice), `rust-version = "1.83"` | 1.83 è l'MSRV di `nom-exif` 3.x. |
 | Tauri | `tauri` 2.13.0, `tauri-build` 2.8.0, `@tauri-apps/cli` 2.13.0, `@tauri-apps/api` 2.13.0 | Ultime stabili. |
 | Plugin Tauri | `tauri-plugin-dialog` 2.9.0, `tauri-plugin-opener` 2.7.3 (solo lato Rust) | Vedi 5. **`store` e `fs` non servono**: le impostazioni stanno in Rust. |
-| Nuxt | 4.4.8 | Ultima compatibile con Node 22.17.1 (la 4.5+ richiede ≥22.19). |
+| Nuxt | 4.4.8 | Versione fissata. Con Node 22.17.1 era l'ultima compatibile (la 4.5+ richiede ≥22.19); con Node 24.16.0 si può valutare la 4.5+. |
 | Vite | quella dichiarata da Nuxt 4.4.8 (7.3.x), **non** la 8 | Nuxt 4.4.8 dipende da `vite ^7.3.3`. Non aggiungo Vite come dipendenza diretta. |
 | Vue | 3.5.46 | |
 | TypeScript | 5.9.3 | **Verificato (task 1.3):** con TS 7.0.2 `vue-tsc` 3.3.14 fallisce con `ERR_PACKAGE_PATH_NOT_EXPORTED` su `typescript/lib/tsc`. Si resta sulla 5.9.3; la 7 si riprova quando `vue-tsc` la supporta. |
@@ -63,7 +63,7 @@ Tauri usa il webview del sistema (WebView2 su Windows, WKWebView su macOS), quin
 photoOrganizer/
   package.json            # unica fonte della versione, engines, packageManager
   pnpm-lock.yaml
-  .nvmrc                  # 22.17.1
+  .nvmrc                  # 24.16.0
   rust-toolchain.toml     # 1.100.1 (alla radice, così lo trovano anche CI e comandi dalla radice)
   nuxt.config.ts
   app/                    # Nuxt 4: solo presentazione e stato
@@ -408,7 +408,7 @@ Tab order lineare sinistra → tabella → barra; focus ring 2 px `--focus` con 
 | `nom-exif` non legge una fixture PNG o video | La fonte passa al nome file o alla data di modifica; si dichiara nel README il formato non coperto. |
 | TypeScript 7 non compatibile con `vue-tsc` | Resta la 5.9.3. |
 | `@nuxt/eslint` non compatibile con Nuxt 4.4.8 / ESLint 10 | ESLint 9 con config piatta. |
-| Dipendenze transitive di Nuxt 4.4.8 (`ast-kit`, `@babel/parser` 8) dichiarano Node ≥22.18 | Nessun errore osservato su Node 22.17.1 (`generate`, `dev`, `typecheck`, `eslint` ok). Se compare un problema, aggiornare Node a 22.22.3 o superiore (scelta A) o fissare quelle versioni con `pnpm.overrides`. |
+| Dipendenze transitive di Nuxt 4.4.8 (`ast-kit`, `@babel/parser` 8) dichiarano Node ≥22.18 | Con Node 24.16.0 il requisito (≥22.18) è soddisfatto. In precedenza, con Node 22.17.1, non si osservavano errori (`generate`, `dev`, `typecheck`, `eslint` ok). |
 | Hard link non supportato dal filesystem | Percorso copia+verifica+rimozione (6.5). |
 | 100k righe | Righe in Rust, finestre da `query_plan`, nessun array completo in JS. |
 | `frontendDist` di Nuxt 4 | **Verificato:** `pnpm generate` produce `.output/public` (e `dist` come link simbolico); si usa `../.output/public`. |

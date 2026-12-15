@@ -2,7 +2,7 @@
 
 Ogni task indica obiettivo, file toccati, criteri di accettazione verificabili e requisiti (vedi `requirements.md` e `design.md`). I task vanno eseguiti in ordine. Un task è chiuso solo quando tutti i suoi criteri sono stati verificati con un comando o un test.
 
-Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. Messaggi di commit in italiano, un commit per task.
+Convenzioni: pnpm, Node 24.16.0, Rust 1.100.1. Nessuna versione con `^` o `~`. Messaggi di commit in italiano, un commit per task.
 
 ---
 
@@ -19,7 +19,7 @@ Convenzioni: pnpm, Node 22.17.1, Rust 1.100.1. Nessuna versione con `^` o `~`. M
 
 - [x] **1.2 Pin delle versioni e lockfile** (esito: `pnpm install --frozen-lockfile` e `cargo build --locked` ok; Node 22.17.1 regge Nuxt 4.4.8 nonostante avvisi `engines` su dipendenze transitive che chiedono ≥22.18)
   - Obiettivo: ambiente riproducibile.
-  - File: `package.json` (`engines`, `packageManager`, dipendenze esatte), `.nvmrc` (22.17.1), `rust-toolchain.toml` alla radice (1.100.1), `src-tauri/Cargo.toml` (`rust-version = "1.83"`, versioni esatte con `=`), `pnpm-lock.yaml`, `Cargo.lock`.
+  - File: `package.json` (`engines`, `packageManager`, dipendenze esatte), `.nvmrc` (24.16.0), `rust-toolchain.toml` alla radice (1.100.1), `src-tauri/Cargo.toml` (`rust-version = "1.83"`, versioni esatte con `=`), `pnpm-lock.yaml`, `Cargo.lock`.
   - Criteri:
     - Nessun `^` o `~` in `package.json`; nessun requisito senza `=` in `Cargo.toml` per le dipendenze dirette.
     - `pnpm install --frozen-lockfile` e `cargo build` passano da pulito.

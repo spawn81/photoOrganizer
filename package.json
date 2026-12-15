@@ -7,7 +7,7 @@
   "license": "GPL-3.0-only",
   "packageManager": "pnpm@12.23.0",
   "engines": {
-    "node": "22.17.1",
+    "node": "24.16.0",
     "pnpm": "12.23.0"
   },
   "scripts": {

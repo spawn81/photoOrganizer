@@ -8,7 +8,7 @@ Porting di una utility Python/Tkinter in app desktop **Tauri v2 + Nuxt + Vue 3 +
 |---|---|
 | Piattaforme v1 | Windows e macOS. Linux escluso (nessun target in CI/release). |
 | Formati v1 | Immagini JPEG e PNG. Video (MP4, MOV, M4V) con data dai metadati del contenitore, "se fattibile": la fattibilità del crate va confermata in `design.md`. HEIC, TIFF e RAW sono fuori dalla v1. |
-| Node | 22.17.1. Nuxt fissato alla 4.4.8, ultima versione compatibile con questo Node. |
+| Node | 24.16.0 (prima 22.17.1). Nuxt fissato alla 4.4.8: con Node 22.17.1 era l'ultima versione compatibile, con Node 24.16.0 si può valutare la 4.5+. |
 | Gestore pacchetti | pnpm. |
 | Lingua | Italiano e ceco, con selettore nell'app. Stringhe centralizzate, così altre lingue si aggiungono con un solo file. |
 
