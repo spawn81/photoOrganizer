@@ -35,7 +35,7 @@ Se non sai quale Mac hai: menu Apple → _Informazioni su questo Mac_; "Chip App
 
 | Strumento | Versione | Dove è fissata        |
 | --------- | -------- | --------------------- |
-| Node      | 22.17.1  | `.nvmrc`, `engines`   |
+| Node      | 24.16.0  | `.nvmrc`, `engines`   |
 | pnpm      | 12.23.0  | `packageManager`      |
 | Rust      | 1.100.1  | `rust-toolchain.toml` |
 
